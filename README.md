@@ -1,6 +1,18 @@
 # DepegGuard — Train v2 (mã huấn luyện và đánh giá)
 
-Mã cho giai đoạn huấn luyện của đề tài cảnh báo sớm depeg stablecoin (Bài tập 10: RQ1 nguồn dữ liệu tốt nhất, RQ2 đa nguồn so với đơn nguồn, RQ3 đồ thị lây lan). Căn cứ duy nhất: `reports/TRAIN_V2_SPEC_PREREG_2026-11-02.md` (r2, Minh đã duyệt 2026-11-03) trong thư mục dữ liệu của Minh. Repo này **không chứa dữ liệu**.
+Mã cho giai đoạn huấn luyện của đề tài cảnh báo sớm depeg stablecoin (Bài tập 10: RQ1 nguồn dữ liệu tốt nhất, RQ2 đa nguồn so với đơn nguồn, RQ3 đồ thị lây lan). Căn cứ duy nhất: [`docs/TRAIN_V2_SPEC_PREREG_2026-11-02.md`](docs/TRAIN_V2_SPEC_PREREG_2026-11-02.md) (SPEC r2, Minh đã duyệt 2026-11-03). Repo này **không chứa dữ liệu**.
+
+## Đọc gì trước (thành viên mới)
+
+1. Mục 0 ngay dưới đây (luật cứng, 2 phút).
+2. `docs/TASK_SPLIT.md` — ai làm khối nào, làm gì trước.
+3. SPEC, chỉ phần liên quan khối của mình (bảng mục 1 chỉ rõ §). Cách đọc nhanh: §1 đầu vào đóng băng, §2 ô nhãn, §4A thang mô hình, §7 metric, §10 dữ liệu thiếu, §13 chia dữ liệu, §15 điều cấm. §19 nói rõ dữ liệu mạnh và yếu ở đâu; đọc để không tuyên bố vượt quá những gì dữ liệu cho phép.
+4. README trong thư mục khối của mình.
+
+SPEC là bản **đã chốt trước khi thấy kết quả** (pre-registration). Không sửa file này trong repo. Thấy SPEC sai hoặc thiếu thì ghi vào mô tả PR để Minh quyết; Minh sửa thì sửa ở bản gốc rồi cập nhật lại, kèm hash mới trong `docs/SPEC_SOURCE.md`.
+
+### Nếu bạn dùng trợ lý AI
+Đưa cho nó `AGENTS.md` (hoặc `CLAUDE.md`) và SPEC trước khi nhờ viết code. Hai file này tóm tắt luật mà AI hay vi phạm nhất: tune theo test, điền 0 cho dữ liệu thiếu, rò rỉ tương lai, chạy dữ liệu thật quá sớm, sửa file đóng băng. Người commit chịu trách nhiệm về code AI viết: phải đọc, chạy `pytest`, và có ca tiêm lỗi phải FAIL.
 
 ## 0. Trạng thái và luật cứng
 

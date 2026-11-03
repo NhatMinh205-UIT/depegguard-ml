@@ -14,3 +14,6 @@
 
 # Mã đóng băng sao chép từ data_v2: giữ nguyên từng byte để SHA256 không đổi
 vendor/** -text
+
+# SPEC đã duyệt: giữ nguyên từng byte để SHA256 trong docs/SPEC_SOURCE.md luôn đúng
+docs/TRAIN_V2_SPEC_PREREG_2026-11-02.md -text
