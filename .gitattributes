@@ -1,0 +1,16 @@
+# Thống nhất xuống dòng LF cho code/văn bản (tránh lệch giữa Windows và Linux)
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# File nhị phân
+*.parquet binary
+*.pt binary
+*.pth binary
+
+# Mã đóng băng sao chép từ data_v2: giữ nguyên từng byte để SHA256 không đổi
+vendor/** -text

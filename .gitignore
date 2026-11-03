@@ -1,0 +1,64 @@
+# ===== DỮ LIỆU: không bao giờ đưa lên Git (chia sẻ qua Google Drive) =====
+data/*
+!data/.gitkeep
+!data/README.md
+*.parquet
+*.feather
+*.arrow
+*.csv.gz
+*.zip
+*.7z
+*.tar
+*.gz
+
+# ===== KẾT QUẢ NẶNG (OOF, trọng số mô hình, log) — chia sẻ qua Drive =====
+outputs/*
+!outputs/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.pkl
+*.joblib
+*.npy
+*.npz
+*.onnx
+lightning_logs/
+wandb/
+runs/
+
+# ===== BÍ MẬT: tuyệt đối không commit =====
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+secrets*
+*secret*
+*credentials*
+*.keystore
+wallet*.json
+keystore/
+
+# ===== Python / môi trường =====
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# ===== Editor / OS =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

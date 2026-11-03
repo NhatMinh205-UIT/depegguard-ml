@@ -1,0 +1,18 @@
+# Thư viện lõi — cài bằng: pip install -r requirements.txt
+# Chưa ghim phiên bản cứng (cận dưới thôi). Sau khi môi trường chạy ổn, Minh chạy:
+#   python scripts/check_env.py --freeze
+# để sinh requirements.lock.txt (phiên bản chính xác) rồi commit file đó.
+# PyTorch KHÔNG nằm ở đây: cài riêng theo README mục 3 (GPU RTX 50 cần bản CUDA 12.8).
+
+numpy>=1.26
+# pandas<3: eval_scoring.py (đóng băng) giả định datetime ns; pandas 3 dùng µs => cluster_events sai âm thầm.
+pandas>=2.1,<3
+pyarrow>=14
+scipy>=1.11
+scikit-learn>=1.4
+lightgbm>=4.3
+xgboost>=2.0
+shap>=0.45
+matplotlib>=3.8
+tqdm>=4.66
+pytest>=8.0
