@@ -18,3 +18,9 @@ M0 → M1 → M2 → M2′; mỗi bậc xong thì Codex kiểm rồi mới sang 
 ## Đã có
 - `lgbm_model.py`: M2 LightGBM (số cây cố định, NaN giữ nguyên, không early stopping trên val). Test: `tests/test_lgbm_pipeline.py` (tín hiệu thật >> nhãn xáo trộn). Chạy: `python scripts/run_synth_smoke.py`.
 - Còn thiếu: M0 rule baseline, M1 Logistic (cần chuẩn hóa fit-on-train + cắt đuôi), M2′ XGBoost, M3–M5.
+
+## Đã làm: M0 và M1 (2026-11-04)
+- `rule_model.py` (M0): điểm = `|A_dev_signed|`, không học, `probabilistic=False` (runner không Platt; aggregate bỏ Brier/ECE). Thiếu => điểm −1 (không bao giờ bắn).
+- `logit_model.py` (M1): chỉ thống kê từ train — cắt đuôi [0,1; 99,9]%, điền trung bình đã cắt + cột `__isna`, chuẩn hoá; cột nhị phân giữ nguyên; cột hằng bị bỏ và ghi trong `dropped_`; `coef_table()` để đọc hệ số.
+- Test: `test_rule_model.py`, `test_logit_model.py` (gồm ca tiêm lỗi rò rỉ), `test_compare_script.py`.
+- Chạy cạnh nhau trên dữ liệu giả: `python scripts/run_synth_compare.py` (xem `docs/BAO_CAO_M0_M1_AGGREGATE_2026-11-04.md`).

@@ -27,7 +27,7 @@ STATE_H = 12  # số giờ sau onset bị coi là "trong trạng thái sự ki�
 SIGNAL_H = 24
 
 FEATURE_GROUPS = {
-    "A": ["A_zscore", "A_gap_abs", "A_imb"],
+    "A": ["A_zscore", "A_gap_abs", "A_imb", "A_dev_signed"],
     "B": ["B_flow_net"],
     "C": ["C_aave_util", "C_maker_ratio"],
     "D": ["D_reserve_chg"],
@@ -121,6 +121,11 @@ def make_synth_cell(
         df["A_zscore"] = A
         df["A_gap_abs"] = np.abs(rng.normal(0, 1, n)) + 0.5 * signal_strength * ramp
         df["A_imb"] = rng.normal(0, 1, n)
+        # A_dev_signed = P_t - 1 (tỷ lệ); chiều down => âm. RNG riêng để các cột khác giữ nguyên giá trị.
+        rng_dev = np.random.default_rng([seed, 7, COINS.index(c)])
+        dev = rng_dev.normal(0, 0.002, n) - 0.004 * signal_strength / 2.5 * ramp
+        dev[rng_dev.random(n) < 0.03] = np.nan  # thiếu giá một số giờ: NaN, không điền 0
+        df["A_dev_signed"] = dev
         flow_ok = c in ("DAI", "USDC", "USDT")
         df["B_flow_net"] = rng.normal(0, 1, n) + 0.8 * signal_strength * ramp if flow_ok else np.nan
         df["C_aave_util"] = rng.uniform(0.3, 0.9, n) if c not in ("UST", "FRAX", "LUSD") else np.nan

@@ -75,7 +75,8 @@ def run_folds(
         yva = cell["y"].to_numpy()[f.val_idx] if has_val else None
         m = model_factory(seed + k).fit(Xtr, ytr, Xva, yva, cfg or {})
         s_val = m.predict_proba(Xva) if has_val else np.array([])
-        cal = _platt(s_val, yva) if has_val else None
+        # mô hình không xác suất (M0 luật) có `probabilistic=False`: không hiệu chỉnh Platt, θ lấy trên điểm thô
+        cal = _platt(s_val, yva) if (has_val and getattr(m, "probabilistic", True)) else None
         if has_val and cal is not None:
             s_val = cal(s_val)  # θ tính trên điểm ĐÃ hiệu chỉnh của validation (không dùng test)
         theta = theta_from_val_negatives(s_val, yva) if has_val else float("nan")
