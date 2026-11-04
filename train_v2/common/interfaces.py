@@ -4,7 +4,7 @@ interfaces.py — HỢP ĐỒNG GIAO DIỆN giữa các khối (docs/TASK_SPLIT.
 Minh sở hữu và hoàn thiện. Mọi người code theo chữ ký dưới đây để ghép được; muốn đổi chữ ký thì
 báo Minh, không tự đổi.
 
-`make_folds` đã có logic (folds.py). `load_cell`, `Model`, `evaluate` vẫn là chữ ký + docstring.
+`make_folds` đã có logic (folds.py). `load_cell` đã có logic (cell_loader.py). `Model`, `evaluate` vẫn là chữ ký + docstring.
 """
 from __future__ import annotations
 
@@ -46,9 +46,11 @@ def load_cell(base: str, horizon: int) -> pd.DataFrame:
         (cần để gom cụm sự kiện ngay cả khi hàng onset đã bị lọc `elig`)
       - `cell.attrs["horizon_h"]` (int) và, nếu có, `cell.attrs["events"]` = DataFrame(coin, onset_ts)
         của TOÀN BỘ onset (chưa lọc elig) để cụm hệ thống tính trên đủ sự kiện
-    Triển khai: Minh (train_v2/common), sau khi có allowlist FINAL.
+    Triển khai: train_v2/common/cell_loader.py (khóa GOLD + allowlist FINAL do code thực thi).
     """
-    raise NotImplementedError
+    from .cell_loader import load_cell as _impl
+
+    return _impl(base, horizon)  # allowlist FINAL + khóa GOLD mặc định; tham số phụ chỉ có ở cell_loader.load_cell
 
 
 def make_folds(cell: pd.DataFrame, scheme: Scheme) -> list[Fold]:

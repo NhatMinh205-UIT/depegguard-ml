@@ -13,3 +13,8 @@ SPEC §4, §4A, §5A–5E.
 
 ## Thứ tự (SPEC §4A, không nhảy bậc)
 M0 → M1 → M2 → M2′; mỗi bậc xong thì Codex kiểm rồi mới sang bậc sau.
+
+
+## Đã có
+- `lgbm_model.py`: M2 LightGBM (số cây cố định, NaN giữ nguyên, không early stopping trên val). Test: `tests/test_lgbm_pipeline.py` (tín hiệu thật >> nhãn xáo trộn). Chạy: `python scripts/run_synth_smoke.py`.
+- Còn thiếu: M0 rule baseline, M1 Logistic (cần chuẩn hóa fit-on-train + cắt đuôi), M2′ XGBoost, M3–M5.

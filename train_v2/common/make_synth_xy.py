@@ -66,8 +66,10 @@ def make_synth_cell(
     seed: int = paths.SEED,
     base: str = "R_n1_1pct_down",
     signal_strength: float = 2.5,
+    _full: bool = False,
 ) -> pd.DataFrame:
-    """Trả về DataFrame như load_cell: coin, event_ts, y, onset_ts, các cột feature; attrs đã đặt."""
+    """Trả về DataFrame như load_cell: coin, event_ts, y, onset_ts, các cột feature; attrs đã đặt.
+    `_full=True` (nội bộ, cho make_synth_xy_parquet): giữ cả hàng trong trạng thái sự kiện và thêm ev_onset/ev_state."""
     rng = np.random.default_rng(seed)
     n_hours = n_days * 24
     idx = pd.date_range(START, periods=n_hours, freq="h")
@@ -134,7 +136,9 @@ def make_synth_cell(
         df["E_news_tone"], df["E_news_count"] = tone, cnt
         for k in range(1, 5):
             df[f"N_noise_{k}"] = rng.normal(0, 1, n)
-        frames.append(df[~in_state])
+        df["ev_state"] = in_state
+        df["ev_onset"] = in_state & (since == 0)
+        frames.append(df if _full else df[~in_state].drop(columns=["ev_state", "ev_onset"]))
 
     cell = pd.concat(frames, ignore_index=True).sort_values(["event_ts", "coin"]).reset_index(drop=True)
     for col in FEATURES:
@@ -148,3 +152,47 @@ def make_synth_cell(
         ),
     )
     return cell
+
+
+def make_synth_xy_parquet(path, n_days: int = 400, seed: int = paths.SEED, base: str = "R_n1_1pct_down") -> dict:
+    """Ghi một parquet GIẢ có tên cột giống XY v4.10 (đủ để test load_cell và script allowlist):
+    coin, event_ts, main_eligible, ev_onset_/ev_state_/y_onset_/elig_ cho `base` ở 1h/6h/24h,
+    cột feature + cờ `_missing`, và một số cột "bẫy" (A_cexdex_now_gap, mốc thời gian, chuỗi, cờ chất lượng,
+    cặp _v2, cột tuổi). Trả về dict mô tả (đường dẫn, danh sách cột)."""
+    from pathlib import Path
+
+    parts = {}
+    for h in (1, 6, 24):
+        parts[h] = make_synth_cell(n_days=n_days, horizon_h=h, seed=seed, base=base, _full=True)
+    w = parts[24][["coin", "event_ts"]].copy()
+    w.attrs.clear()
+    rng = np.random.default_rng(seed + 1)
+    # main_eligible: 48 giờ đầu của mỗi coin chưa đủ lịch sử
+    first = w.groupby("coin")["event_ts"].transform("min")
+    w["main_eligible"] = (w["event_ts"] - first) >= pd.Timedelta(hours=48)
+    w[f"ev_onset_{base}"] = parts[24]["ev_onset"].to_numpy()
+    w[f"ev_state_{base}"] = parts[24]["ev_state"].to_numpy()
+    for h in (1, 6, 24):
+        y = parts[h]["y"].to_numpy().astype("int8")
+        y = np.where(parts[h]["ev_state"].to_numpy(), -1, y).astype("int8")
+        w[f"y_onset_{base}_{h}h"] = y
+        w[f"elig_{base}_{h}h"] = w["main_eligible"].to_numpy() & (y != -1) & ~w[f"ev_state_{base}"].to_numpy()
+    for c in FEATURES:
+        w[c] = parts[24][c].to_numpy()
+    for c in ("A_zscore", "E_news_tone"):
+        w[c + "_missing"] = w[c].isna().to_numpy()
+    # cột "bẫy"
+    w["A_cexdex_now_gap"] = rng.normal(0, 1, len(w)).astype("float32")      # bị cấm (SPEC §1)
+    w["A_cexdex_now_dev_abs"] = np.abs(rng.normal(0, 1, len(w))).astype("float32")
+    w["A_zscore_available_time"] = w["event_ts"]                              # mốc thời gian
+    w["C_aave_status"] = "ok"                                                 # chuỗi
+    w["B_flow_net_source_quality_flag"] = rng.random(len(w)) < 0.01           # cờ chất lượng
+    w["A_gap_abs_v2"] = (w["A_gap_abs"] * 1.01).astype("float32")             # cặp phiên bản
+    w["C_liq_events_complete"] = (rng.random(len(w)) < 0.9).astype("float64")  # cờ chất lượng dạng số
+    w["A_gap_abs_missing"] = w["A_gap_abs"].isna().to_numpy()
+    w["A_gap_abs_v2_missing"] = w["A_gap_abs_v2"].isna().to_numpy()
+    w["E_fred_age_h"] = rng.integers(0, 24, len(w)).astype("float32")         # tuổi/độ cũ
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    w.to_parquet(path, index=False)
+    return dict(path=path, base=base, features=list(FEATURES), n_rows=len(w))
