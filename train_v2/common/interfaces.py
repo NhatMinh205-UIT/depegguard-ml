@@ -4,12 +4,12 @@ interfaces.py — HỢP ĐỒNG GIAO DIỆN giữa các khối (docs/TASK_SPLIT.
 Minh sở hữu và hoàn thiện. Mọi người code theo chữ ký dưới đây để ghép được; muốn đổi chữ ký thì
 báo Minh, không tự đổi.
 
-Hiện chỉ có chữ ký + docstring (NotImplementedError). Chưa có logic, chưa đọc dữ liệu thật.
+`make_folds` đã có logic (folds.py). `load_cell`, `Model`, `evaluate` vẫn là chữ ký + docstring.
 """
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Literal, Optional
 
 import numpy as np
@@ -19,7 +19,7 @@ Scheme = Literal["loeo", "loso", "walkforward"]
 HORIZONS = (1, 6, 24)  # giờ
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class Fold:
     """Một lần chia. train/val/test là chỉ số hàng (vị trí) của `cell`, không giao nhau.
 
@@ -32,6 +32,7 @@ class Fold:
     val_idx: np.ndarray
     test_idx: np.ndarray
     status: str = "OK"  # "OK" | "INSUFFICIENT_POS"
+    meta: dict = field(default_factory=dict)  # scheme, test_window, val_blocks, n_pos_train/val/test, ...
 
 
 def load_cell(base: str, horizon: int) -> pd.DataFrame:
@@ -40,15 +41,22 @@ def load_cell(base: str, horizon: int) -> pd.DataFrame:
     Trả về DataFrame đã lọc `elig` (main_eligible & y != -1 & ~ev_state), gồm:
       - khóa: `coin`, `event_ts` (UTC)
       - cột feature theo allowlist FINAL (không có A_cexdex_now_*), float32, thiếu = NaN (KHÔNG điền 0)
-      - `y` (0/1), `cluster_id`
+      - `y` (0/1)
+      - `onset_ts`: thời điểm onset đầu tiên của chính coin đó trong (t, t+h] với hàng y=1; NaT với hàng y=0
+        (cần để gom cụm sự kiện ngay cả khi hàng onset đã bị lọc `elig`)
+      - `cell.attrs["horizon_h"]` (int) và, nếu có, `cell.attrs["events"]` = DataFrame(coin, onset_ts)
+        của TOÀN BỘ onset (chưa lọc elig) để cụm hệ thống tính trên đủ sự kiện
     Triển khai: Minh (train_v2/common), sau khi có allowlist FINAL.
     """
     raise NotImplementedError
 
 
 def make_folds(cell: pd.DataFrame, scheme: Scheme) -> list[Fold]:
-    """Sinh danh sách Fold cho scheme ∈ {"loeo", "loso", "walkforward"}. Triển khai: Minh."""
-    raise NotImplementedError
+    """Sinh danh sách Fold cho scheme ∈ {"loeo", "loso", "walkforward"}.
+    Logic ở train_v2/common/folds.py (có thêm tham số từ khóa: scope_start, val_frac, ...)."""
+    from .folds import make_folds as _impl
+
+    return _impl(cell, scheme)
 
 
 class Model(ABC):

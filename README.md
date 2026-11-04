@@ -5,7 +5,7 @@ Mã cho giai đoạn huấn luyện của đề tài cảnh báo sớm depeg sta
 ## Đọc gì trước (thành viên mới)
 
 1. Mục 0 ngay dưới đây (luật cứng, 2 phút).
-2. `docs/TASK_SPLIT.md` — ai làm khối nào, làm gì trước.
+2. `docs/TASK_SPLIT.md` — ai làm khối nào, làm gì trước. Và `docs/SPEC_DECISIONS_2026-11-04.md` — các điểm SPEC chưa nói đã chốt thế nào (kèm số liệu: chỉ 8 cụm hệ thống và 14 hàng dương ở 1h từ 2021).
 3. SPEC, chỉ phần liên quan khối của mình (bảng mục 1 chỉ rõ §). Cách đọc nhanh: §1 đầu vào đóng băng, §2 ô nhãn, §4A thang mô hình, §7 metric, §10 dữ liệu thiếu, §13 chia dữ liệu, §15 điều cấm. §19 nói rõ dữ liệu mạnh và yếu ở đâu; đọc để không tuyên bố vượt quá những gì dữ liệu cho phép.
 4. README trong thư mục khối của mình.
 

@@ -5,7 +5,7 @@ Repo: mã huấn luyện và đánh giá DepegGuard (cảnh báo sớm depeg sta
 ## Đọc trước khi viết bất cứ gì
 1. `README.md` (mục 0: luật cứng).
 2. `docs/TRAIN_V2_SPEC_PREREG_2026-11-02.md` — SPEC đã chốt trước khi thấy kết quả. Mọi lựa chọn (mô hình, metric, chia dữ liệu, ngưỡng) đã nằm ở đó. Không tự đưa ra lựa chọn khác.
-3. `docs/TASK_SPLIT.md` và `README.md` của thư mục khối đang làm.
+3. `docs/SPEC_DECISIONS_2026-11-04.md` (bổ sung SPEC: cách chia fold, validation, tổng hợp OOF), `docs/TASK_SPLIT.md` và `README.md` của thư mục khối đang làm.
 4. `train_v2/common/interfaces.py` — chữ ký giữa các khối. Không tự đổi.
 
 ## Luật cứng (vi phạm = kết quả nghiên cứu vô giá trị)
