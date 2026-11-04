@@ -40,10 +40,14 @@ def _platt(score_val: np.ndarray, y_val: np.ndarray):
 
 
 def theta_from_val_negatives(score_val: np.ndarray, y_val: np.ndarray, fpr: float = FPR_TARGET) -> float:
-    neg = score_val[y_val == 0]
+    """Ngưỡng nhỏ nhất sao cho tỷ lệ hàng ÂM của validation có `score >= θ` không vượt `fpr`.
+    Quy tắc cảnh báo ở mọi nơi là `score >= θ` (khớp eval_scoring.lead_time_hours). Dùng nextafter để điểm trùng
+    (ties) không làm FPR vượt mục tiêu."""
+    neg = np.asarray(score_val, float)[np.asarray(y_val) == 0]
     if len(neg) == 0:
         return float("nan")
-    return float(np.quantile(neg, 1.0 - fpr))
+    q = float(np.quantile(neg, 1.0 - fpr, method="higher"))
+    return float(np.nextafter(q, np.inf))
 
 
 def run_folds(
@@ -72,14 +76,16 @@ def run_folds(
         m = model_factory(seed + k).fit(Xtr, ytr, Xva, yva, cfg or {})
         s_val = m.predict_proba(Xva) if has_val else np.array([])
         cal = _platt(s_val, yva) if has_val else None
-        theta_raw = theta_from_val_negatives(s_val, yva) if has_val else float("nan")
+        if has_val and cal is not None:
+            s_val = cal(s_val)  # θ tính trên điểm ĐÃ hiệu chỉnh của validation (không dùng test)
+        theta = theta_from_val_negatives(s_val, yva) if has_val else float("nan")
+        theta5 = theta_from_val_negatives(s_val, yva, 0.05) if has_val else float("nan")
         s_te_raw = m.predict_proba(cell.iloc[f.test_idx][feats])
         score = cal(s_te_raw) if cal is not None else s_te_raw
-        theta = (cal(np.array([theta_raw]))[0] if cal is not None else theta_raw) if np.isfinite(theta_raw) else float("nan")
         t = cell.iloc[f.test_idx]
         out.append(pd.DataFrame({
             "fold_id": f.fold_id, "row": f.test_idx, "coin": t["coin"].to_numpy(), "event_ts": t["event_ts"].to_numpy(),
-            "y": t["y"].to_numpy(), "onset_ts": t["onset_ts"].to_numpy(), "score": score, "theta": theta,
+            "y": t["y"].to_numpy(), "onset_ts": t["onset_ts"].to_numpy(), "score": score, "theta": theta, "theta5": theta5,
             "calibrated": cal is not None, "val_has_pos": bool(has_val and yva.sum() > 0),
         }))
     if not out:
@@ -94,7 +100,7 @@ def summarize_oof(oof: pd.DataFrame) -> dict:
     y, s = oof["y"].to_numpy(), oof["score"].to_numpy()
     prev = float(y.mean())
     pr = float(ev.pr_auc(y, s))
-    alert = (oof["score"] > oof["theta"]).to_numpy() & oof["theta"].notna().to_numpy()
+    alert = (oof["score"] >= oof["theta"]).to_numpy() & oof["theta"].notna().to_numpy()
     pos = oof[oof["y"] == 1].assign(alert=alert[oof["y"].to_numpy() == 1])
     per_event = pos.groupby(["coin", "onset_ts"])["alert"].any()
     neg_alert = alert[y == 0]

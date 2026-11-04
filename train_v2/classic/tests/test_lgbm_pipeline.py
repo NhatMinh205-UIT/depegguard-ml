@@ -60,7 +60,14 @@ def test_theta_function_exact():
     s = np.r_[np.linspace(0, 1, 1000), 5.0]
     y = np.r_[np.zeros(1000), 1]
     th = theta_from_val_negatives(s, y, 0.01)
-    assert (s[:1000] > th).mean() <= 0.011
+    assert (s[:1000] >= th).mean() <= 0.01 and (s[:1000] >= th).mean() > 0.005
+
+
+def test_theta_with_heavy_ties_never_exceeds_target():
+    s = np.r_[np.zeros(900), np.full(100, 0.5), 9.0]  # 10% hàng âm trùng điểm 0.5
+    y = np.r_[np.zeros(1000), 1]
+    th = theta_from_val_negatives(s, y, 0.01)
+    assert (s[:1000] >= th).mean() <= 0.01
 
 
 def test_features_exclude_meta(cell):
