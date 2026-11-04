@@ -7,13 +7,14 @@ Minh giao quyền quyết cho Claude (04/11/2026). Mỗi quyết định kèm l�
 Tên cột ở đây là tên trong XY v4.10 thật; script `make_allowlist_draft.py --final` áp chúng.
 """
 RESOLUTIONS = {
-    # A_dev_signed / A_dev_abs: bản cũ tính từ giá V4.2 (chỉ CEX), bản _v5 tính từ giá V5 (CEX+DEX) = cùng nguồn giá với nhãn.
-    # Nguồn: claude/depegguard_v5_track_xy_v4_2026-10-26.md (11.908 dòng lệch > 1e-4; "A_dev_*_v5 khớp giá V5" PASS).
-    # Cái giá: _v5 mở rộng cohort (7.166 dòng main_eligible có _v5 mà bản cũ null) -> ghi số dòng khi báo cáo.
-    "version:A_dev_signed": dict(keep=["A_dev_signed_v5", "A_dev_signed_v5_missing"], drop="rest",
-                                 why="dùng _v5: cùng nguồn giá với nhãn V5; bản cũ lệch giá ở 11.908 dòng"),
-    "version:A_dev_abs": dict(keep=["A_dev_abs_v5", "A_dev_abs_v5_missing"], drop="rest",
-                              why="dùng _v5: cùng nguồn giá với nhãn V5; bản cũ lệch giá ở 11.908 dòng"),
+    # A_dev_signed / A_dev_abs: chính sách model_feature_policy của builder (XY v4.2, đã QA) đặt BẢN CŨ vào PRIMARY.
+    # Bản _v5 (tính từ giá V5) chỉ chênh bản cũ ~1e-4 ở 11.908 dòng, tức nhỏ hơn ngưỡng nhãn (1e-2) hai bậc, và mở rộng
+    # cohort 7.166 dòng. Lợi ích nhỏ, còn lệch chính sách đã kiểm -> giữ bản cũ cho mô hình ML; _v5 là độ nhạy tiền đăng ký.
+    # (Quyết định lúc đầu chọn _v5; đảo lại sau khi đối chiếu manifest XY v4.2 trên laptop, 2026-11-04.)
+    "version:A_dev_signed": dict(keep=["A_dev_signed", "A_dev_signed_missing"], drop="rest",
+                                 why="theo model_feature_policy XY v4.2 (primary); _v5 chỉ là độ nhạy"),
+    "version:A_dev_abs": dict(keep=["A_dev_abs", "A_dev_abs_missing"], drop="rest",
+                              why="theo model_feature_policy XY v4.2 (primary); _v5 chỉ là độ nhạy"),
     # Cột tuổi/độ cũ: giữ khi bản thân độ cũ là tín hiệu giao thức đã được QA ghi nhận; loại khi chỉ là nhịp thu thập/đồng hồ.
     #  - D_oracle_age_min: oracle là "tín hiệu nhịp chậm", p0_b2 independent verification: "keep age as an explicit feature".
     #  - D_reserve_age_days_*: số ngày từ lần attestation công bố; feature đã có trong model_feature_policy (NEEDS_SCALING).

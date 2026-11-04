@@ -190,3 +190,18 @@ def apply_resolutions(draft: dict, resolutions: dict[str, dict]) -> dict:
     if (feats | flags) & set(excluded) or (feats | flags) & set(paths.EXCLUDED_FROM_MODEL):
         raise ValueError("Sau khi áp quyết định vẫn có cột vừa giữ vừa loại")
     return out
+
+
+def check_against_policy(final: dict, policy: dict) -> list[str]:
+    """Đối chiếu allowlist với model_feature_policy của builder (primary/extended/needs_scaling phải CÓ,
+    excluded phải KHÔNG; cexdex primary/optional phải CÓ, now_* phải KHÔNG). Trả về danh sách vi phạm."""
+    feats = set(final["features"])
+    bad = []
+    for tier in ("features_model_primary", "features_extended_optional", "features_needs_scaling"):
+        bad += [f"{tier}: thiếu {c}" for c in policy.get(tier, []) if c not in feats]
+    bad += [f"features_excluded_model: lại có {c}" for c in policy.get("features_excluded_model", []) if c in feats]
+    ct = policy.get("cexdex_tiers", {})
+    for tier in ("primary", "optional"):
+        bad += [f"cexdex {tier}: thiếu {c}" for c in ct.get(tier, []) if c not in feats]
+    bad += [f"cexdex {tier}: lại có {c}" for tier in ("diagnostics", "needs_timing_review") for c in ct.get(tier, []) if c in feats]
+    return bad

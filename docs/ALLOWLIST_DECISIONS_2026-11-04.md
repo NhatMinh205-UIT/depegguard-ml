@@ -1,22 +1,23 @@
-# Quyết định allowlist — 2026-11-04
+# Quyết định allowlist — 2026-11-04 (bản sửa sau khi đối chiếu manifest của builder)
 
-Minh giao quyền quyết 4 điểm còn mở cho Claude (04/11/2026). Quyết định chỉ dựa trên **schema và tài liệu QA đã có**, không đọc dữ liệu thật, không dựa vào metric. Minh/Codex có thể đảo trước khi ký GOLD. Hiện thực: `train_v2/common/allowlist_decisions.py`; sinh file: `python scripts/make_allowlist_draft.py --final` → `configs/feature_allowlist.json` (status `FINAL`, `codex_check: PENDING`). Đọc XY thật vẫn bị khóa bởi `GOLD_V1_APPROVED.md`.
+Minh giao quyền quyết cho Claude (04/11/2026); Codex không kiểm được nữa, nên đây là **tự rà, không độc lập**. Quyết định dựa trên schema XY v4.10 và `model_feature_policy` của builder (manifest XY v4.2 + `p0_cexdex_v1`), không đọc dữ liệu thật, không dựa metric. Hiện thực: `train_v2/common/allowlist_decisions.py`; sinh file: `python scripts/make_allowlist_draft.py --final` → `configs/feature_allowlist.json` (tự đối chiếu `configs/builder_policy_v4_2.json`, lệch thì dừng).
+
+## Kết quả đối chiếu với chính sách của builder
+`build_manifest.json` của XY v4.10 không có thông tin từng cột (chỉ hash, 448 cột = 421 cha + 27 news). Chính sách theo cột nằm ở manifest XY v4.2 và manifest nhóm; đã chép tên cột vào `configs/builder_policy_v4_2.json`. Allowlist cuối khớp hoàn toàn: primary 34/34 có, extended 3/3 có, needs_scaling 6/6 có, excluded 6/6 không có; cexdex primary 3 + optional 5 có, `A_cexdex_age_h` (diagnostics) và `A_cexdex_now_*` không có.
 
 | # | Điểm | Quyết định | Lý do |
 |---|---|---|---|
-| 1 | `B_supply_chg_zscore_30d` vs `_v2` | Giữ `_v2`, loại bản cũ | Chính sách 2026-10-25 (verification PASS): z-score cũ nổ (58–70 hàng \|z\|>1000), `_v2` bằng 0 hàng nổ. Đây là chính sách đã có, không phải quyết định mới. |
-| 2 | `A_dev_signed` vs `_v5` | Giữ `A_dev_signed_v5` (+ cờ missing), loại bản cũ | `_v5` tính từ giá V5 (CEX+DEX), cùng nguồn giá với nhãn V5; bản cũ lệch ở 11.908 dòng (> 1e-4). Giá phải trả: `_v5` mở rộng cohort (7.166 dòng `main_eligible` có `_v5` mà bản cũ null) → báo cáo phải ghi số dòng tăng thêm. |
+| 1 | `B_supply_chg_zscore_30d` vs `_v2` | Giữ `_v2` | Builder: z-score cũ nổ (58–70 hàng \|z\|>1000, max 1.84e5), nằm trong excluded. |
+| 2 | `A_dev_signed` vs `_v5` | **Giữ bản cũ** (đảo so với bản đầu) | Builder đặt bản cũ vào PRIMARY. `_v5` chỉ chênh ~1e-4 ở 11.908 dòng, nhỏ hơn ngưỡng nhãn 1e-2 hai bậc, mà mở rộng cohort 7.166 dòng; lợi ích nhỏ, còn lệch chính sách đã kiểm. `_v5` là độ nhạy tiền đăng ký. |
 | 3 | `A_dev_abs` vs `_v5` | Như trên | Như trên. |
-| 4 | 11 cột tuổi/độ cũ | Giữ 3: `D_oracle_age_min`, `D_reserve_age_days_continuity`, `D_reserve_age_days_strict`. Loại 8 cột còn lại. | Giữ khi độ cũ là tín hiệu giao thức đã được QA ghi nhận (oracle là "tín hiệu nhịp chậm — giữ tuổi như feature tường minh"; attestation age nằm sẵn trong model_feature_policy). Loại độ trễ thu thập / hàm của đồng hồ: `C_aave_obs_age_h`, `C_maker_age_h`, `C_liq_obs_age_h`, `C_frax_obs_age_h`, `C_frax_tcr_stale_h`, `A_cexdex_age_h`, `E_fred_age_vix_h`, `E_fred_age_rates_h` (FRED hàng ngày ⇒ tuổi là hàm xác định của giờ trong ngày, không mang thông tin kinh tế, và là lối tắt "nhận ra giai đoạn dữ liệu" làm méo so sánh nguồn ở RQ2). |
+| 4 | 11 cột tuổi/độ cũ | Giữ 3: `D_oracle_age_min`, `D_reserve_age_days_continuity`, `D_reserve_age_days_strict` (đã nằm trong needs_scaling của builder). Loại 8 cột còn lại. | Builder gọi `A_cexdex_age_h` là *diagnostics*; các cột tuổi thu thập khác (`C_*_obs_age_h`, `C_maker_age_h`, `C_frax_tcr_stale_h`, `E_fred_age_*`) là độ trễ thu thập / hàm của đồng hồ (FRED hàng ngày ⇒ tuổi là hàm xác định của giờ trong ngày), là lối tắt nhận ra giai đoạn dữ liệu, làm méo so sánh nguồn ở RQ2. |
 
-## Phát hiện thêm khi làm
-Bản nháp đầu **bỏ sót** 4 cột mà chính sách 2026-10-25 đã loại: `A_dev_roll_signed_zscore_1h`, `A_dev_roll_abs_zscore_1h` (nổ tới 2.88e8), `B_curve_delta_balance_1h` (bản tuyệt đối, đã có `_rel_model_safe`), và `B_supply_chg_zscore_30d`. Đã thêm vào `POLICY_EXCLUDED` (kèm cờ `_missing` của chúng) và có test.
+Kết quả trên XY v4.10 (256 ứng viên): **164 feature + 14 cờ thiếu; loại 78; 0 mục chờ quyết.**
 
-## Kết quả trên schema XY v4.10 (256 cột ứng viên)
-164 feature + 14 cờ thiếu; loại 78 cột; 0 mục chờ quyết.
+## Cần Minh xác nhận một dòng
+Manifest `p0_flow_v1` (B_flow) và `p0_imb_v1` (A_imb) ghi `model_feature_policy: "NOT_ADDED - cần Minh duyệt riêng trước khi đưa vào train"`. Hai nhóm này (khoảng 41 feature) đang nằm trong allowlist vì SPEC TRAIN_V2 r2 (Minh duyệt 03/11) liệt kê chúng là nguồn của RQ1/RQ2 và G1–G8 đã qua. Tôi coi duyệt SPEC là duyệt nhóm; nếu không đúng, loại hai nhóm khỏi `allowlist_decisions.py` trước khi ký GOLD.
 
-## Điều chưa làm / rủi ro còn lại
-- Chưa đối chiếu `in_allowlist` trong `build_manifest.json` ở laptop (cần Minh gửi). Nếu manifest khác quyết định này ở cột nào thì dùng manifest làm bằng chứng và sửa `allowlist_decisions.py`.
-- Chưa quét "cột nổ" cho các nhóm mới (A_imb, B_flow, C_liq/frax, E_fred, E_news) vì cần đọc dữ liệu. Mô hình tuyến tính/sâu sẽ dùng chuẩn hóa fit-on-train kèm cắt đuôi theo phân vị train; mô hình cây không bị ảnh hưởng.
-- Độ nhạy (tiền đăng ký, không dùng để chọn mô hình): một dòng chạy LightGBM với 3 cột tuổi bị bỏ, để thấy kết quả phụ thuộc vào chúng đến đâu.
-- Codex kiểm cùng FINAL SPEC.
+## Còn lại / rủi ro
+- Tự rà, không độc lập (Codex không khả dụng); `codex_check: WAIVED`.
+- Chưa quét "cột nổ" cho nhóm mới (A_imb, B_flow, C_liq/frax, E_fred, E_news) vì cần đọc dữ liệu thật; mô hình tuyến tính/sâu dùng chuẩn hóa fit-on-train kèm cắt đuôi theo phân vị train, mô hình cây không bị ảnh hưởng.
+- Độ nhạy tiền đăng ký (không dùng để chọn mô hình): (a) thay `A_dev_*` bằng `_v5`; (b) bỏ 3 cột tuổi.

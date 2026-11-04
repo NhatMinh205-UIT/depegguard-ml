@@ -1,0 +1,81 @@
+{
+  "_source": "manifest XY v4.2 model_feature_policy + p0_cexdex_v1 tiers (chỉ tên cột), chép 2026-11-04 từ laptop",
+  "cexdex_tiers": {
+    "diagnostics": [
+      "A_cexdex_age_h"
+    ],
+    "needs_timing_review": [
+      "A_cexdex_now_gap",
+      "A_cexdex_now_dev_abs"
+    ],
+    "optional": [
+      "A_cexdex_ratio_dex",
+      "A_cexdex_ratio_cex",
+      "A_cexdex_dex_implied_usd",
+      "A_cexdex_dex_tvl_usd",
+      "A_cexdex_dex_swaps"
+    ],
+    "primary": [
+      "A_cexdex_gap",
+      "A_cexdex_gap_abs",
+      "A_cexdex_dex_dev_abs"
+    ]
+  },
+  "features_excluded_model": [
+    "B_supply_chg",
+    "B_supply_chg_zscore_30d",
+    "B_curve_delta_balance_1h",
+    "B_curve_delta_balance_1h_rel",
+    "A_dev_roll_signed_zscore_1h",
+    "A_dev_roll_abs_zscore_1h"
+  ],
+  "features_extended_optional": [
+    "B_supply_chg_zscore_30d_v2",
+    "B_curve_weight_entropy",
+    "B_curve_delta_balance_1h_rel_model_safe"
+  ],
+  "features_model_primary": [
+    "A_dev_signed",
+    "A_dev_abs",
+    "A_spread",
+    "A_dev_roll_signed_mean_1h",
+    "A_dev_roll_signed_mean_6h",
+    "A_dev_roll_signed_vol_1h",
+    "A_dev_roll_signed_vol_6h",
+    "A_dev_roll_signed_zscore_6h",
+    "A_dev_roll_abs_mean_1h",
+    "A_dev_roll_abs_mean_6h",
+    "A_dev_roll_abs_vol_1h",
+    "A_dev_roll_abs_vol_6h",
+    "A_dev_roll_abs_zscore_6h",
+    "B_supply_chg_model_safe",
+    "B_curve_imbal_3pool",
+    "D_reserve_ratio_continuity",
+    "D_reserve_ratio_strict",
+    "D_oracle_dev",
+    "D_oracle_market_gap",
+    "E_macro_eth_ret_1h",
+    "E_macro_eth_ret_6h",
+    "E_macro_eth_ret_24h",
+    "E_macro_eth_rv_1h",
+    "E_macro_eth_rv_6h",
+    "E_macro_eth_rv_24h",
+    "E_macro_btc_ret_1h",
+    "E_macro_btc_ret_6h",
+    "E_macro_btc_ret_24h",
+    "E_macro_btc_rv_1h",
+    "E_macro_btc_rv_6h",
+    "E_macro_btc_rv_24h",
+    "E_macro_usd_index_chg_1h",
+    "E_macro_usd_index_chg_6h",
+    "E_macro_usd_index_chg_24h"
+  ],
+  "features_needs_scaling": [
+    "B_supply_net_change_1d",
+    "D_reserve_excess_usd_continuity",
+    "D_reserve_excess_usd_strict",
+    "D_reserve_age_days_continuity",
+    "D_reserve_age_days_strict",
+    "D_oracle_age_min"
+  ]
+}

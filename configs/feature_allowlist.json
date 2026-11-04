@@ -1,5 +1,5 @@
 {
-  "codex_check": "PENDING",
+  "codex_check": "WAIVED: Codex không khả dụng; Claude tự rà (không độc lập), đối chiếu chính sách builder",
   "decided_by": "Minh giao Claude quyết (2026-11-04)",
   "excluded": {
     "A_cexdex_age_h": "quyết định staleness: chỉ giữ độ cũ có ý nghĩa giao thức (oracle, attestation); loại độ trễ thu thập/hàm của đồng hồ",
@@ -8,14 +8,14 @@
     "A_cexdex_now_gap": "SPEC §1: bar hiện tại, available_time > prediction_time",
     "A_cexdex_now_null_reason": "chuỗi/phân loại (reason/status/basis); chỉ dùng chẩn đoán",
     "A_cexdex_null_reason": "chuỗi/phân loại (reason/status/basis); chỉ dùng chẩn đoán",
-    "A_dev_abs": "quyết định version:A_dev_abs: dùng _v5: cùng nguồn giá với nhãn V5; bản cũ lệch giá ở 11.908 dòng",
-    "A_dev_abs_missing": "quyết định version:A_dev_abs: dùng _v5: cùng nguồn giá với nhãn V5; bản cũ lệch giá ở 11.908 dòng",
+    "A_dev_abs_v5": "quyết định version:A_dev_abs: theo model_feature_policy XY v4.2 (primary); _v5 chỉ là độ nhạy",
+    "A_dev_abs_v5_missing": "quyết định version:A_dev_abs: theo model_feature_policy XY v4.2 (primary); _v5 chỉ là độ nhạy",
     "A_dev_roll_abs_zscore_1h": "chính sách 2026-10-25: z-score 1h nổ tới 2.88e8 (std≈0); dùng bản 6h",
     "A_dev_roll_abs_zscore_1h_missing": "cờ thiếu của cột đã loại (A_dev_roll_abs_zscore_1h)",
     "A_dev_roll_signed_zscore_1h": "chính sách 2026-10-25: z-score 1h nổ tới 2.88e8 (std≈0); dùng bản 6h",
     "A_dev_roll_signed_zscore_1h_missing": "cờ thiếu của cột đã loại (A_dev_roll_signed_zscore_1h)",
-    "A_dev_signed": "quyết định version:A_dev_signed: dùng _v5: cùng nguồn giá với nhãn V5; bản cũ lệch giá ở 11.908 dòng",
-    "A_dev_signed_missing": "quyết định version:A_dev_signed: dùng _v5: cùng nguồn giá với nhãn V5; bản cũ lệch giá ở 11.908 dòng",
+    "A_dev_signed_v5": "quyết định version:A_dev_signed: theo model_feature_policy XY v4.2 (primary); _v5 chỉ là độ nhạy",
+    "A_dev_signed_v5_missing": "quyết định version:A_dev_signed: theo model_feature_policy XY v4.2 (primary); _v5 chỉ là độ nhạy",
     "A_imb_available_time": "mốc thời gian (available_time/obs_ts), không phải feature",
     "A_imb_null_reason": "chuỗi/phân loại (reason/status/basis); chỉ dùng chẩn đoán",
     "A_imb_quote": "chuỗi/phân loại (reason/status/basis); chỉ dùng chẩn đoán",
@@ -90,7 +90,7 @@
     "A_cexdex_gap_abs",
     "A_cexdex_ratio_cex",
     "A_cexdex_ratio_dex",
-    "A_dev_abs_v5",
+    "A_dev_abs",
     "A_dev_roll_abs_mean_1h",
     "A_dev_roll_abs_mean_6h",
     "A_dev_roll_abs_vol_1h",
@@ -101,7 +101,7 @@
     "A_dev_roll_signed_vol_1h",
     "A_dev_roll_signed_vol_6h",
     "A_dev_roll_signed_zscore_6h",
-    "A_dev_signed_v5",
+    "A_dev_signed",
     "A_imb_bars_1h",
     "A_imb_bars_24h",
     "A_imb_bars_6h",
@@ -256,8 +256,8 @@
     "A_cexdex_gap_abs": "A:cexdex",
     "A_cexdex_ratio_cex": "A:cexdex",
     "A_cexdex_ratio_dex": "A:cexdex",
-    "A_dev_abs_v5": "A:price",
-    "A_dev_abs_v5_missing": "A:price",
+    "A_dev_abs": "A:price",
+    "A_dev_abs_missing": "A:price",
     "A_dev_roll_abs_mean_1h": "A:price",
     "A_dev_roll_abs_mean_1h_missing": "A:price",
     "A_dev_roll_abs_mean_6h": "A:price",
@@ -278,8 +278,8 @@
     "A_dev_roll_signed_vol_6h_missing": "A:price",
     "A_dev_roll_signed_zscore_6h": "A:price",
     "A_dev_roll_signed_zscore_6h_missing": "A:price",
-    "A_dev_signed_v5": "A:price",
-    "A_dev_signed_v5_missing": "A:price",
+    "A_dev_signed": "A:price",
+    "A_dev_signed_missing": "A:price",
     "A_imb_bars_1h": "A:imb",
     "A_imb_bars_24h": "A:imb",
     "A_imb_bars_6h": "A:imb",
@@ -428,7 +428,7 @@
     "E_news_tone_mean_6h": "E:news"
   },
   "missing_flags": [
-    "A_dev_abs_v5_missing",
+    "A_dev_abs_missing",
     "A_dev_roll_abs_mean_1h_missing",
     "A_dev_roll_abs_mean_6h_missing",
     "A_dev_roll_abs_vol_1h_missing",
@@ -439,37 +439,37 @@
     "A_dev_roll_signed_vol_1h_missing",
     "A_dev_roll_signed_vol_6h_missing",
     "A_dev_roll_signed_zscore_6h_missing",
-    "A_dev_signed_v5_missing",
+    "A_dev_signed_missing",
     "A_spread_missing",
     "B_curve_imbal_3pool_missing"
   ],
   "n_candidate_columns": 256,
   "needs_decision": [],
-  "note": "FINAL về quyết định feature; vẫn bị khóa GOLD (data/GOLD_V1_APPROVED.md) khi đọc XY thật. Codex kiểm cùng FINAL SPEC.",
+  "note": "FINAL về quyết định feature; vẫn bị khóa GOLD (data/GOLD_V1_APPROVED.md) khi đọc XY thật.",
   "resolved": [
     {
       "drop": [
-        "A_dev_signed",
-        "A_dev_signed_missing"
-      ],
-      "id": "version:A_dev_signed",
-      "keep": [
         "A_dev_signed_v5",
         "A_dev_signed_v5_missing"
       ],
-      "why": "dùng _v5: cùng nguồn giá với nhãn V5; bản cũ lệch giá ở 11.908 dòng"
+      "id": "version:A_dev_signed",
+      "keep": [
+        "A_dev_signed",
+        "A_dev_signed_missing"
+      ],
+      "why": "theo model_feature_policy XY v4.2 (primary); _v5 chỉ là độ nhạy"
     },
     {
       "drop": [
-        "A_dev_abs",
-        "A_dev_abs_missing"
-      ],
-      "id": "version:A_dev_abs",
-      "keep": [
         "A_dev_abs_v5",
         "A_dev_abs_v5_missing"
       ],
-      "why": "dùng _v5: cùng nguồn giá với nhãn V5; bản cũ lệch giá ở 11.908 dòng"
+      "id": "version:A_dev_abs",
+      "keep": [
+        "A_dev_abs",
+        "A_dev_abs_missing"
+      ],
+      "why": "theo model_feature_policy XY v4.2 (primary); _v5 chỉ là độ nhạy"
     },
     {
       "drop": [

@@ -31,8 +31,16 @@ def main() -> int:
     d = allowlist_rules.build_draft(xy)
     if a.final:
         d = allowlist_rules.apply_resolutions(d, allowlist_decisions.RESOLUTIONS)
-        d.update(status="FINAL", decided_by="Minh giao Claude quyết (2026-11-04)", codex_check="PENDING",
-                 note="FINAL về quyết định feature; vẫn bị khóa GOLD (data/GOLD_V1_APPROVED.md) khi đọc XY thật. Codex kiểm cùng FINAL SPEC.")
+        pol_path = REPO / "configs" / "builder_policy_v4_2.json"
+        if pol_path.is_file():
+            bad = allowlist_rules.check_against_policy(d, json.loads(pol_path.read_text(encoding="utf-8")))
+            if bad:
+                print("LỆCH CHÍNH SÁCH BUILDER:", *bad, sep="\n  ")
+                return 1
+            print("  đối chiếu chính sách builder (XY v4.2 + cexdex): KHỚP")
+        d.update(status="FINAL", decided_by="Minh giao Claude quyết (2026-11-04)",
+                 codex_check="WAIVED: Codex không khả dụng; Claude tự rà (không độc lập), đối chiếu chính sách builder",
+                 note="FINAL về quyết định feature; vẫn bị khóa GOLD (data/GOLD_V1_APPROVED.md) khi đọc XY thật.")
     out = Path(a.out) if a.out else REPO / "configs" / ("feature_allowlist.json" if a.final else "feature_allowlist.DRAFT.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")

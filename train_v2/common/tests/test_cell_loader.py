@@ -296,3 +296,25 @@ def test_real_decisions_reference_real_names():
     assert set(D.RESOLUTIONS) == {"version:A_dev_signed", "version:A_dev_abs", "staleness"}
     for r in D.RESOLUTIONS.values():
         assert r["why"] and not set(r["keep"]) & set(r["drop"] if isinstance(r["drop"], list) else [])
+
+
+def test_check_against_policy_catches_deviations():
+    final = dict(features=["A_dev_abs", "B_x"])
+    pol = dict(features_model_primary=["A_dev_abs", "A_dev_signed"], features_extended_optional=[],
+               features_needs_scaling=[], features_excluded_model=["B_x"],
+               cexdex_tiers=dict(primary=["A_cexdex_gap"], optional=[], diagnostics=["A_cexdex_age_h"], needs_timing_review=[]))
+    bad = allowlist_rules.check_against_policy(final, pol)
+    assert "features_model_primary: thiếu A_dev_signed" in bad
+    assert "features_excluded_model: lại có B_x" in bad
+    assert "cexdex primary: thiếu A_cexdex_gap" in bad
+    assert allowlist_rules.check_against_policy(dict(features=["A_dev_abs", "A_dev_signed", "A_cexdex_gap"]), pol) == []
+
+
+def test_builder_policy_file_is_consistent_with_decisions_module():
+    """File chính sách chép từ builder phải đọc được và có 4 bậc + cexdex."""
+    import pathlib
+
+    p = pathlib.Path(paths.REPO) / "configs" / "builder_policy_v4_2.json"
+    pol = json.loads(p.read_text(encoding="utf-8"))
+    assert len(pol["features_model_primary"]) == 34 and len(pol["features_excluded_model"]) == 6
+    assert set(allowlist_rules.POLICY_EXCLUDED) <= set(pol["features_excluded_model"])
