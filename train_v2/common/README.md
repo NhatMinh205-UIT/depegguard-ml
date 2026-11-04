@@ -24,3 +24,9 @@ SPEC §1, §13, §16. Các khối khác phụ thuộc vào thư mục này, nên
 
 ## Các điểm SPEC chưa nói
 Đã chốt ở [`docs/SPEC_DECISIONS_2026-11-04.md`](../../docs/SPEC_DECISIONS_2026-11-04.md) (D1–D6): đơn vị LOEO, validation, fold ít dương, walk-forward, LOSO, phân tích LUSD. `folds.py` hiện thực D1, D2, D4, D5 và phần đánh dấu của D3.
+
+## Đã làm: nhóm nguồn và thí nghiệm (2026-11-04)
+- `groups.py`: map cột allowlist → nhóm SPEC (A/B/C/D/E_macro/E_news); `single_source_sets` (S1…S6, S_FULL), `logo_sets` (FULL_MINUS_X), `ladder_sets` (L1…L6); `eligible_coins`/`common_coins` (coin có đúng 0% dữ liệu của nguồn thì bị loại, SPEC §19.1); `restrict_folds` thu hẹp fold, đếm lại meta.
+- `experiments.py`: `run_feature_set` (cùng fold/seed/mô hình cho mọi tập cột; trả BLOCKED_* thay vì im lặng) và `results_table`.
+- Chạy thử trên dữ liệu giả: `python scripts/run_synth_single_source.py` (xem `docs/BAO_CAO_M2P_DON_NGUON_2026-11-04.md`).
+- Còn thiếu: lọc `E_news_coverage_status = OK` trong loader (cần cho S6 và L6−L5).

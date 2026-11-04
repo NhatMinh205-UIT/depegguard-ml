@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-run_synth_compare.py — chạy M0 (luật), M1 (Logistic), M2 (LightGBM) cạnh nhau trên dữ liệu GIẢ và in bảng theo SPEC §6D.
+run_synth_compare.py — chạy M0 (luật), M1 (Logistic), M2 (LightGBM), M2′ (XGBoost) cạnh nhau trên dữ liệu GIẢ và in bảng theo SPEC §6D.
 
     python scripts/run_synth_compare.py                       # LOEO, 24h, bootstrap theo cụm 1000 lần
     python scripts/run_synth_compare.py --scheme walkforward  # có "cảnh báo giả/tháng"
@@ -27,13 +27,14 @@ import numpy as np  # noqa: E402
 from train_v2.classic.lgbm_model import LGBMModel  # noqa: E402
 from train_v2.classic.logit_model import LogisticModel  # noqa: E402
 from train_v2.classic.rule_model import RuleModel  # noqa: E402
+from train_v2.classic.xgb_model import XGBModel  # noqa: E402
 from train_v2.common import paths  # noqa: E402
 from train_v2.common.folds import make_folds, validate_folds  # noqa: E402
 from train_v2.common.make_synth_xy import make_synth_cell  # noqa: E402
 from train_v2.common.runner import run_folds  # noqa: E402
 from train_v2.metrics import aggregate as AG  # noqa: E402
 
-MODELS = [("M0", RuleModel), ("M1", LogisticModel), ("M2", LGBMModel)]
+MODELS = [("M0", RuleModel), ("M1", LogisticModel), ("M2", LGBMModel), ("M2p", XGBModel)]
 BANNER = "DỮ LIỆU GIẢ — KHÔNG PHẢI KẾT QUẢ NGHIÊN CỨU"
 
 
@@ -91,7 +92,7 @@ def main() -> int:
         print(f"  {name}: OOF {len(oofs[name]):,} hàng, {time.time()-t:.1f}s")
 
     cmp = {}
-    for cand, ref in (("M1", "M0"), ("M2", "M0"), ("M2", "M1")):
+    for cand, ref in (("M1", "M0"), ("M2", "M0"), ("M2p", "M0"), ("M2", "M1"), ("M2p", "M2")):
         cmp[f"{cand}_vs_{ref}"] = AG.compare_oof(
             oofs[cand], oofs[ref], events, horizon_h=a.horizon, n_boot=a.n_boot,
             probabilistic_a=getattr(dict(MODELS)[cand], "probabilistic", True),

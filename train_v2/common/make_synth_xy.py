@@ -35,6 +35,13 @@ FEATURE_GROUPS = {
     "N": ["N_noise_1", "N_noise_2", "N_noise_3", "N_noise_4"],  # nhiễu thuần
 }
 FEATURES = [c for g in FEATURE_GROUPS.values() for c in g]
+# nhóm theo SPEC §5A cho dữ liệu giả (E tách macro/news; "N" là nhiễu thuần, chỉ nằm trong FULL)
+SYNTH_GROUP_MAP = {
+    **{c: "A" for c in FEATURE_GROUPS["A"]}, **{c: "B" for c in FEATURE_GROUPS["B"]},
+    **{c: "C" for c in FEATURE_GROUPS["C"]}, **{c: "D" for c in FEATURE_GROUPS["D"]},
+    "E_fred_x": "E_macro", "E_news_tone": "E_news", "E_news_count": "E_news",
+    **{c: "N" for c in FEATURE_GROUPS["N"]},
+}
 
 
 def _events(rng, n_hours: int, coins_avail: dict) -> list[tuple[str, int]]:
