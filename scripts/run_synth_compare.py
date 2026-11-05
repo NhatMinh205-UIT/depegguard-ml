@@ -26,7 +26,7 @@ import numpy as np  # noqa: E402
 
 from train_v2.classic.lgbm_model import LGBMModel  # noqa: E402
 from train_v2.classic.logit_model import LogisticModel  # noqa: E402
-from train_v2.classic.rule_model import RuleModel  # noqa: E402
+from train_v2.classic.rule_model import RuleModel, rule_factory  # noqa: E402
 from train_v2.classic.xgb_model import XGBModel  # noqa: E402
 from train_v2.common import paths  # noqa: E402
 from train_v2.common.folds import make_folds, validate_folds  # noqa: E402
@@ -34,7 +34,9 @@ from train_v2.common.make_synth_xy import make_synth_cell  # noqa: E402
 from train_v2.common.runner import run_folds  # noqa: E402
 from train_v2.metrics import aggregate as AG  # noqa: E402
 
-MODELS = [("M0", RuleModel), ("M1", LogisticModel), ("M2", LGBMModel), ("M2p", XGBModel)]
+# D7 (duyệt 2026-11-04): M0 là baseline chính (abs); M0_dir_down là baseline phụ cho chiều down.
+MODELS = [("M0", RuleModel), ("M0_dir_down", rule_factory("M0_dir_down")),
+          ("M1", LogisticModel), ("M2", LGBMModel), ("M2p", XGBModel)]
 BANNER = "DỮ LIỆU GIẢ — KHÔNG PHẢI KẾT QUẢ NGHIÊN CỨU"
 
 
@@ -92,7 +94,7 @@ def main() -> int:
         print(f"  {name}: OOF {len(oofs[name]):,} hàng, {time.time()-t:.1f}s")
 
     cmp = {}
-    for cand, ref in (("M1", "M0"), ("M2", "M0"), ("M2p", "M0"), ("M2", "M1"), ("M2p", "M2")):
+    for cand, ref in (("M1", "M0"), ("M2", "M0"), ("M2p", "M0"), ("M2", "M1"), ("M2p", "M2"), ("M0_dir_down", "M0")):
         cmp[f"{cand}_vs_{ref}"] = AG.compare_oof(
             oofs[cand], oofs[ref], events, horizon_h=a.horizon, n_boot=a.n_boot,
             probabilistic_a=getattr(dict(MODELS)[cand], "probabilistic", True),

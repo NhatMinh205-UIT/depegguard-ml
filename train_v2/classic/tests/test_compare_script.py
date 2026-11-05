@@ -24,12 +24,12 @@ def test_script_runs_end_to_end_and_writes_outputs(tmp_path, monkeypatch, capsys
     out = capsys.readouterr().out
     assert "KHÔNG PHẢI KẾT QUẢ NGHIÊN CỨU" in out
     md = (tmp_path / "table.md").read_text(encoding="utf-8")
-    for tok in ("| M0 |", "| M1 |", "| M2 |", "| M2p |", "M1_vs_M0", "M2_vs_M1", "M2p_vs_M2", "NO_LIFT_OVER_RULE", "INSUFFICIENT_POS"):
+    for tok in ("| M0 |", "| M0_dir_down |", "| M1 |", "| M2 |", "| M2p |", "M1_vs_M0", "M2_vs_M1", "M2p_vs_M2", "M0_dir_down_vs_M0", "NO_LIFT_OVER_RULE", "INSUFFICIENT_POS"):
         assert tok in md
     man = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
     assert man["synthetic"] is True and man["n_boot"] == 15
     res = json.loads((tmp_path / "result.json").read_text(encoding="utf-8"))
-    assert set(res["aggregate"]) == {"M0", "M1", "M2", "M2p"} and "brier" not in res["aggregate"]["M0"]["metrics"]
+    assert set(res["aggregate"]) == {"M0", "M0_dir_down", "M1", "M2", "M2p"} and "brier" not in res["aggregate"]["M0"]["metrics"]
     assert res["compare"]["M1_vs_M0"]["NO_LIFT_OVER_RULE"] in (True, False)
-    for m in ("M0", "M1", "M2", "M2p"):
+    for m in ("M0", "M0_dir_down", "M1", "M2", "M2p"):
         assert (tmp_path / f"oof_{m}.csv").is_file()

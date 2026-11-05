@@ -29,6 +29,17 @@ DEFAULT_CFG: dict[str, Any] = dict(column="A_dev_signed", transform="abs")
 MISSING_SCORE = -1.0
 _TRANSFORMS = {"abs": np.abs, "neg": np.negative, "pos": lambda v: v}
 
+# Tiền đăng ký (SPEC §4, D7 đã duyệt 2026-11-04):
+#   - M0 là baseline chính, dùng "abs" cho mọi chiều (đúng chữ SPEC §4).
+#   - M0-dir là baseline phụ, dùng "neg" cho `down` (cảnh báo khi P_t < 1-θ_rule) và "pos" cho `up`.
+# Hai biến thể dùng cùng θ chọn trên validation; report cạnh M0 ở MỌI bảng, không được chọn bản tốt hơn sau khi thấy test.
+REGISTERED: dict[str, dict] = {
+    "M0":          {"transform": "abs", "doc": "SPEC §4 baseline chính |A_dev_signed| ≥ θ_rule"},
+    "M0_dir_down": {"transform": "neg", "doc": "D7 phụ: cảnh báo khi A_dev_signed ≤ -θ_rule (dưới peg)"},
+    "M0_dir_up":   {"transform": "pos", "doc": "D7 phụ:  cảnh báo khi A_dev_signed ≥ θ_rule (trên peg)"},
+}
+
+
 
 class RuleModel(Model):
     name = "M0_rule"
@@ -62,3 +73,18 @@ class RuleModel(Model):
         if np.isinf(s).any():
             raise ValueError("A_dev_signed có giá trị vô hạn")
         return s
+
+
+def rule_factory(variant: str = "M0"):
+    """Trả về `factory(seed)` tạo mô hình RuleModel đã đóng băng transform theo biến thể đăng ký.
+    Dùng để chạy M0 và M0_dir_down CẠNH nhau trên cùng ô (runner gọi factory(seed) rồi fit(cfg={}))."""
+    if variant not in REGISTERED:
+        raise KeyError(f"Biến thể {variant!r} không đăng ký; chọn từ {sorted(REGISTERED)}")
+    transform = REGISTERED[variant]["transform"]
+
+    class _R(RuleModel):
+        name = variant
+        def fit(self, X_train, y_train, X_val, y_val, cfg):  # type: ignore[override]
+            return super().fit(X_train, y_train, X_val, y_val, {**(cfg or {}), "transform": transform})  # biến thể đăng ký ưu tiên transform
+    _R.__name__ = f"Rule_{variant}"
+    return _R

@@ -32,6 +32,7 @@ def run_feature_set(
     n_boot: int = AG.N_BOOT,
     cfg: Optional[dict] = None,
     coins: Optional[Sequence[str]] = None,
+    row_mask: Optional[np.ndarray] = None,
     seed: int = paths.SEED,
 ) -> dict[str, Any]:
     sub = select_columns(cell, cols)
@@ -40,6 +41,11 @@ def run_feature_set(
     if not use:
         return dict(status="BLOCKED_NO_COIN", reason="cohort rỗng", n_cols=len(cols), coins=[])
     keep = cell["coin"].isin(use).to_numpy()
+    if row_mask is not None:
+        rm = np.asarray(row_mask, dtype=bool)
+        if len(rm) != len(cell):
+            raise ValueError("row_mask phải cùng độ dài với cell")
+        keep = keep & rm
     fl = restrict_folds(cell, folds, keep)
     info = dict(n_cols=len(cols), coins=use, dropped_coins=sorted(set(all_coins) - set(use)),
                 coverage=coin_coverage(sub, list(cols)))

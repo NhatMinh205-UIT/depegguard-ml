@@ -146,6 +146,15 @@ def make_synth_cell(
         tone = rng.normal(0, 1, n); tone[miss] = np.nan
         cnt = rng.poisson(3, n).astype(float); cnt[miss] = np.nan
         df["E_news_tone"], df["E_news_count"] = tone, cnt
+        # E_news_coverage_status: SPEC §10. 2021+ => OK; trước 2021 => OUTSIDE_NEWS_COVERAGE.
+        # USDe trước khi ra mắt => COIN_NOT_LAUNCHED. Một dải nhỏ giả lập SOURCE_UNVERIFIED_GAP.
+        t_h = h  # chỉ số giờ từ START 2021-01-01 => luôn OK trong synth (bắt đầu từ 2021-01-01)
+        status = np.where(c == "USDe", np.where(h < usde_start, "COIN_NOT_LAUNCHED", "OK"), "OK")
+        # giả lập một đoạn 7 ngày bị SOURCE_UNVERIFIED_GAP quanh 60% chiều dài (như 15-30/06/2025 ở XY thật)
+        gap_lo, gap_hi = int(0.6 * n_hours), int(0.6 * n_hours) + 7 * 24
+        in_gap = (h >= gap_lo) & (h < gap_hi)
+        status = np.where(in_gap, "SOURCE_UNVERIFIED_GAP", status)
+        df["E_news_coverage_status"] = status
         for k in range(1, 5):
             df[f"N_noise_{k}"] = rng.normal(0, 1, n)
         df["ev_state"] = in_state
@@ -155,6 +164,12 @@ def make_synth_cell(
     cell = pd.concat(frames, ignore_index=True).sort_values(["event_ts", "coin"]).reset_index(drop=True)
     for col in FEATURES:
         cell[col] = cell[col].astype("float32")
+    # E_news_coverage_status: mirror load_cell — lưu vào attrs, không giữ như cột feature.
+    cov = cell["E_news_coverage_status"].astype("string").to_numpy() if "E_news_coverage_status" in cell.columns else None
+    # Chỉ giữ cột trong bản `_full` (dùng cho make_synth_xy_parquet mirror XY); với bản cell dùng trực tiếp
+    # bỏ cột để mirror load_cell (chỉ expose qua attrs).
+    if not _full and "E_news_coverage_status" in cell.columns:
+        cell = cell.drop(columns=["E_news_coverage_status"])
     cell.attrs.update(
         horizon_h=horizon_h,
         base=base,
@@ -162,6 +177,8 @@ def make_synth_cell(
         events=pd.DataFrame(
             {"coin": [c for c, _ in events], "onset_ts": [idx[h] for _, h in events]}
         ),
+        e_news_coverage_status=cov,
+        e_news_filtered=False,
     )
     return cell
 
@@ -204,6 +221,7 @@ def make_synth_xy_parquet(path, n_days: int = 400, seed: int = paths.SEED, base:
     w["A_gap_abs_missing"] = w["A_gap_abs"].isna().to_numpy()
     w["A_gap_abs_v2_missing"] = w["A_gap_abs_v2"].isna().to_numpy()
     w["E_fred_age_h"] = rng.integers(0, 24, len(w)).astype("float32")         # tuổi/độ cũ
+    w["E_news_coverage_status"] = parts[24]["E_news_coverage_status"].astype("string").to_numpy()
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     w.to_parquet(path, index=False)

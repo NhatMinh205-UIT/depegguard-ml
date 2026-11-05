@@ -73,7 +73,20 @@ def run_folds(
         has_val = len(f.val_idx) > 0
         Xva = cell.iloc[f.val_idx][feats] if has_val else None
         yva = cell["y"].to_numpy()[f.val_idx] if has_val else None
-        m = model_factory(seed + k).fit(Xtr, ytr, Xva, yva, cfg or {})
+        m0 = model_factory(seed + k)
+        run_cfg = dict(cfg or {})
+        if getattr(m0, "needs_meta", False):
+            # mô hình cần (coin, event_ts, onset_ts) của hàng train (vd. late fusion chia khối thời gian bên trong).
+            # Chỉ truyền meta của hàng TRAIN; không bao giờ truyền val/test.
+            run_cfg["__meta_train"] = cell.iloc[f.train_idx][["coin", "event_ts", "onset_ts"]].reset_index(drop=True)
+        if getattr(m0, "needs_context", False):
+            # mô hình chuỗi/đồ thị cần ĐẶC TRƯNG (không nhãn) của các hàng quá khứ/đồng thời để dựng cửa sổ/đồ thị.
+            # Không truyền nhãn. Cửa sổ ≤ 24h và embargo 24h bảo đảm hàng train không nhìn vào vùng test (xem seq/windows.py).
+            if not (isinstance(cell.index, pd.RangeIndex) and cell.index.start == 0 and cell.index.step == 1):
+                raise ValueError("needs_context yêu cầu cell.index = RangeIndex(0..n-1) để X.index là vị trí hàng")
+            run_cfg["__context"] = dict(X=cell[feats], coin=cell["coin"].to_numpy(), event_ts=cell["event_ts"],
+                                        train_pos=np.asarray(f.train_idx))
+        m = m0.fit(Xtr, ytr, Xva, yva, run_cfg)
         s_val = m.predict_proba(Xva) if has_val else np.array([])
         # mô hình không xác suất (M0 luật) có `probabilistic=False`: không hiệu chỉnh Platt, θ lấy trên điểm thô
         cal = _platt(s_val, yva) if (has_val and getattr(m, "probabilistic", True)) else None

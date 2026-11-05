@@ -73,6 +73,9 @@ def _guard(path: Path) -> str:
 
 
 # ---------------------------------------------------------------- load_cell
+COVERAGE_COL = "E_news_coverage_status"
+COVERAGE_OK = "OK"
+
 def load_cell(
     base: str,
     horizon: int,
@@ -80,6 +83,7 @@ def load_cell(
     allowlist: dict | Path | str | None = None,
     allow_draft: bool = False,
     path: Path | str | None = None,
+    require_e_news_ok: bool = False,
 ) -> pd.DataFrame:
     if horizon not in (1, 6, 24):
         raise ValueError("horizon phải thuộc {1, 6, 24}")
@@ -92,6 +96,12 @@ def load_cell(
 
     schema = pq.ParquetFile(f).schema_arrow
     need = ["coin", "event_ts", f"ev_onset_{base}", f"ev_state_{base}", f"y_onset_{base}_{horizon}h", f"elig_{base}_{horizon}h"]
+    # SPEC §5E: so sánh L6−L5 và chạy S6 phải lọc rows có E_news_coverage_status = "OK".
+    has_cov = COVERAGE_COL in schema.names
+    if require_e_news_ok and not has_cov:
+        raise KeyError(f"XY thiếu cột {COVERAGE_COL!r}; không thể lọc theo SPEC §5E")
+    if has_cov:
+        need = need + [COVERAGE_COL]
     miss = [c for c in need + feats + flags if c not in schema.names]
     if miss:
         raise KeyError(f"XY thiếu cột: {miss[:8]}{' ...' if len(miss) > 8 else ''}")
@@ -107,6 +117,12 @@ def load_cell(
     # mọi onset (chưa lọc elig) để gom cụm hệ thống
     on = d.loc[d[ocol] == True, ["coin", "event_ts"]].rename(columns={"event_ts": "onset_ts"}).reset_index(drop=True)  # noqa: E712
 
+    if require_e_news_ok:
+        before = int((d[ecol] == True).sum())  # noqa: E712
+        d = d.loc[d[COVERAGE_COL] == COVERAGE_OK]
+        kept = int((d[ecol] == True).sum())  # noqa: E712
+        if kept == 0:
+            raise ValueError("Không còn hàng elig sau khi lọc E_news_coverage_status=OK")
     cell = d.loc[d[ecol] == True].reset_index(drop=True)  # noqa: E712
     if not cell[ycol].isin([0, 1]).all():
         raise ValueError("Hàng elig mà y không thuộc {0,1}: elig và nhãn không nhất quán")
@@ -142,6 +158,7 @@ def load_cell(
     for c in feats + flags:
         cols[c] = cell[c].astype("float32").to_numpy()  # NaN giữ nguyên; bool -> 0/1
     out = pd.concat([out, pd.DataFrame(cols)], axis=1)
+    cov_col_values = cell[COVERAGE_COL].astype("string").to_numpy() if has_cov else None
     out.attrs.update(
         horizon_h=int(horizon),
         base=base,
@@ -152,5 +169,7 @@ def load_cell(
         xy_sha256=sha,
         allowlist_sha256=al.get("_sha256"),
         allowlist_status=al.get("status"),
+        e_news_coverage_status=cov_col_values,  # None nếu XY không có cột; numpy string array nếu có
+        e_news_filtered=bool(require_e_news_ok),
     )
     return out

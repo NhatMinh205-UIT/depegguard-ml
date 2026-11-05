@@ -119,6 +119,14 @@ def eligible_coins(cell: pd.DataFrame, cols: Sequence[str]) -> list[str]:
     return sorted(cv.loc[cv["coverage"] > 0, "coin"])
 
 
+def rows_with_column_not_na(cell: pd.DataFrame, column: str) -> np.ndarray:
+    """SPEC §4 + D8: cohort có nghĩa khi so với M0 cần `A_dev_signed` không NaN.
+    Trả về mặt nạ boolean theo hàng của `cell` (True = giữ). Dùng với `restrict_folds`."""
+    if column not in cell.columns:
+        raise KeyError(f"Cell không có cột {column!r}")
+    return cell[column].notna().to_numpy()
+
+
 def common_coins(cell: pd.DataFrame, group_map: Mapping[str, str], groups: Sequence[str] = GROUPS) -> list[str]:
     """Giao các coin đủ điều kiện của mọi nhóm (cohort chung để so sánh nguồn trên cùng tập coin)."""
     by = columns_by_group(group_map)

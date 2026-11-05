@@ -1,0 +1,678 @@
+{
+  "alerting": {
+    "calibration": "Platt fit trên validation của fold; bỏ qua cho mô hình không xác suất",
+    "fpr_primary": 0.01,
+    "fpr_secondary": 0.05,
+    "rule": "score >= theta",
+    "theta_source": "phân vị trên hàng ÂM của validation (tie-safe, nextafter)"
+  },
+  "allowlist": {
+    "codex_check": "WAIVED: Codex không khả dụng; Claude tự rà (không độc lập), đối chiếu chính sách builder",
+    "excluded_by_rule": [
+      "A_cexdex_now_gap",
+      "A_cexdex_now_dev_abs"
+    ],
+    "n_features": 164,
+    "n_missing_flags": 14,
+    "path": "configs/feature_allowlist.json",
+    "sha256": "a54602d739c1c163c41d482f4166edb58e4eeddb88f922bd2e482736b4e321f2",
+    "status": "FINAL"
+  },
+  "builder_policy_sha256": "f4f9a34581cd239f28a27dc7b542569a1566e8288c2ca68f157b6112a431aea5",
+  "data": {
+    "base_label": "R_n1_1pct_down",
+    "eval_scoring_sha256": "77a6c85f73ee52b89bcb12a915fa5a762592ba28ce9a961ca53eba7aaec9c2a8",
+    "gold_lock": "data/GOLD_V1_APPROVED.md (Minh ký) bắt buộc để đọc XY thật",
+    "horizons_h": [
+      1,
+      6,
+      24
+    ],
+    "missing_policy": "NaN, không bao giờ điền 0 vào dữ liệu thô",
+    "row_filter": "main_eligible & y != -1 & ~ev_state (elig_{base}_{h}h)",
+    "xy_name": "xy_1h_candidate_v4_10_news_v1_2.parquet",
+    "xy_sha256": "6fb1e45fe4d17f7be55d6d9ce78cc90fe30a91b5f8dc6c63e68839b8c6f2a396"
+  },
+  "decisions": {
+    "D1": {
+      "status": "APPROVED",
+      "text": "đơn vị LOEO = cụm hệ thống xuyên coin (72h), test ±7 ngày, purge 24h + embargo 24h"
+    },
+    "D10": {
+      "status": "APPROVED",
+      "text": "đơn nguồn báo cả cohort own và common; kết luận từ common"
+    },
+    "D11": {
+      "status": "APPROVED",
+      "text": "B_flow (25 cột) và A_imb (16 cột) ở lại allowlist"
+    },
+    "D12": {
+      "status": "APPROVED",
+      "text": "Late Fusion: một chiến lược thiếu-modality cố định (NaN→điền trung bình train + __isna), không chọn trên validation"
+    },
+    "D13": {
+      "status": "APPROVED",
+      "text": "[Minh ủy quyền Claude quyết định, 2026-11-05] M3/M5: số epoch cố định, không early stopping, không tuning siêu tham số; cửa sổ T=24h; GPU không bảo đảm bit-exact; M3c/M5c (hybrid) không làm => SKIPPED_INSUFFICIENT_POWER"
+    },
+    "D14": {
+      "status": "APPROVED",
+      "text": "[Minh ủy quyền Claude quyết định, 2026-11-05] M5: đồ thị CHÍNH = mọi cạnh có nguồn trong train_v2/graph/edges.py (gồm cạnh gián tiếp LUSD/FRAX–3pool qua metapool 3CRV, vì LUSD/FRAX là node RQ3 cần); đồ thị NHẠY CẢM tiền đăng ký = chỉ cạnh trực tiếp (include_indirect=False), báo cạnh đồ thị chính, không chọn bản tốt hơn; UST cô lập vì thiếu dữ liệu pool"
+    },
+    "D2": {
+      "status": "APPROVED",
+      "text": "validation = các khối 30 ngày ngẫu nhiên; số cây cố định, không early stopping; Platt fit trên validation"
+    },
+    "D3": {
+      "status": "APPROVED",
+      "text": "fold test < 10 hàng dương = INSUFFICIENT_POS, vẫn giữ trong OOF gộp"
+    },
+    "D4": {
+      "status": "APPROVED",
+      "text": "walk-forward chỉ để báo cảnh báo giả/tháng"
+    },
+    "D5": {
+      "status": "APPROVED",
+      "text": "LOSO theo SPEC"
+    },
+    "D6": {
+      "status": "APPROVED",
+      "text": "phân tích LUSD tiền đăng ký (exclude_lusd_only_clusters)"
+    },
+    "D7": {
+      "status": "APPROVED",
+      "text": "M0 chính |A_dev_signed|; thêm M0_dir_down / M0_dir_up làm baseline phụ, báo cạnh M0, không chọn bản tốt hơn"
+    },
+    "D8": {
+      "status": "APPROVED",
+      "text": "báo thêm cohort hàng có A_dev_signed không NaN"
+    },
+    "D9": {
+      "status": "APPROVED",
+      "text": "M1: cắt đuôi + điền trung bình train + cột __isna (SPEC §10); cây giữ NaN"
+    }
+  },
+  "folds": {
+    "loeo": {
+      "embargo_h": 24,
+      "min_clusters_for_val_pos": 4,
+      "min_pos_test_rows": 10,
+      "purge_h": 24,
+      "test_pm_days": 7,
+      "unit": "cụm hệ thống xuyên coin 72h",
+      "val_block_days": 30,
+      "val_frac": 0.2
+    },
+    "walkforward": {
+      "min_train_days": 365,
+      "test_days": 90,
+      "used_for": "cảnh báo giả/tháng (D4)",
+      "val_days": 90
+    }
+  },
+  "freeze_rule": "SPEC §15: không đổi ô/ngưỡng/horizon/chia fold/allowlist/metric/θ_alert sau khi thấy kết quả; không tuning theo metric.",
+  "graph_edges": {
+    "edges": [
+      {
+        "directed": false,
+        "dst": "USDC",
+        "indirect": false,
+        "kind": "shared_pool",
+        "note": "",
+        "source": "raw/msca_dn/Curve/curve_3pool_hourly (bal/w/TVL DAI-USDC-USDT; cột allowlist B_curve_*_3pool, B3_curve_*); Uniswap v3 DAI/USDC (fee 100, 500) và USDC/USDT 0x3416 (silver uniswap_pair_hourly; cột A_cexdex_dex_*)",
+        "src": "DAI",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDT",
+        "indirect": false,
+        "kind": "shared_pool",
+        "note": "",
+        "source": "raw/msca_dn/Curve/curve_3pool_hourly (bal/w/TVL DAI-USDC-USDT; cột allowlist B_curve_*_3pool, B3_curve_*)",
+        "src": "DAI",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDT",
+        "indirect": false,
+        "kind": "shared_pool",
+        "note": "",
+        "source": "raw/msca_dn/Curve/curve_3pool_hourly (bal/w/TVL DAI-USDC-USDT; cột allowlist B_curve_*_3pool, B3_curve_*); Uniswap v3 DAI/USDC (fee 100, 500) và USDC/USDT 0x3416 (silver uniswap_pair_hourly; cột A_cexdex_dex_*)",
+        "src": "USDC",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "DAI",
+        "indirect": true,
+        "kind": "shared_pool",
+        "note": "qua 3CRV, không phải cùng pool trực tiếp",
+        "source": "raw/B_onchain_dex/curve_prices/ethereum/LUSD/{tvl,snapshots,volume} — metapool LUSD3CRV-f ghép với 3CRV (LP của 3pool DAI/USDC/USDT)",
+        "src": "LUSD",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDC",
+        "indirect": true,
+        "kind": "shared_pool",
+        "note": "qua 3CRV, không phải cùng pool trực tiếp",
+        "source": "raw/B_onchain_dex/curve_prices/ethereum/LUSD/{tvl,snapshots,volume} — metapool LUSD3CRV-f ghép với 3CRV (LP của 3pool DAI/USDC/USDT)",
+        "src": "LUSD",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDT",
+        "indirect": true,
+        "kind": "shared_pool",
+        "note": "qua 3CRV, không phải cùng pool trực tiếp",
+        "source": "raw/B_onchain_dex/curve_prices/ethereum/LUSD/{tvl,snapshots,volume} — metapool LUSD3CRV-f ghép với 3CRV (LP của 3pool DAI/USDC/USDT)",
+        "src": "LUSD",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "DAI",
+        "indirect": true,
+        "kind": "shared_pool",
+        "note": "qua 3CRV, không phải cùng pool trực tiếp",
+        "source": "raw/B_onchain_dex/curve_prices/ethereum/FRAX/{tvl,snapshots,volume} — metapool FRAX3CRV-f ghép với 3CRV (LP của 3pool DAI/USDC/USDT)",
+        "src": "FRAX",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDC",
+        "indirect": true,
+        "kind": "shared_pool",
+        "note": "qua 3CRV, không phải cùng pool trực tiếp",
+        "source": "raw/B_onchain_dex/curve_prices/ethereum/FRAX/{tvl,snapshots,volume} — metapool FRAX3CRV-f ghép với 3CRV (LP của 3pool DAI/USDC/USDT)",
+        "src": "FRAX",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDT",
+        "indirect": true,
+        "kind": "shared_pool",
+        "note": "qua 3CRV, không phải cùng pool trực tiếp",
+        "source": "raw/B_onchain_dex/curve_prices/ethereum/FRAX/{tvl,snapshots,volume} — metapool FRAX3CRV-f ghép với 3CRV (LP của 3pool DAI/USDC/USDT)",
+        "src": "FRAX",
+        "verified": false
+      },
+      {
+        "directed": true,
+        "dst": "DAI",
+        "indirect": false,
+        "kind": "collateral_exposure",
+        "note": "thông điệp đi từ USDC sang DAI",
+        "source": "raw/maker collateral (USDC trong 40 token); cột allowlist C_maker_usdc_share, C_maker_total_collateral_usd",
+        "src": "USDC",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDC",
+        "indirect": false,
+        "kind": "lending_link",
+        "note": "",
+        "source": "raw/aave hourly (Aave v2/v3: DAI, USDC, USDT; USDe chỉ v3 từ 2024-06-06; cột allowlist C_aave_*)",
+        "src": "DAI",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDT",
+        "indirect": false,
+        "kind": "lending_link",
+        "note": "",
+        "source": "raw/aave hourly (Aave v2/v3: DAI, USDC, USDT; USDe chỉ v3 từ 2024-06-06; cột allowlist C_aave_*)",
+        "src": "DAI",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDT",
+        "indirect": false,
+        "kind": "lending_link",
+        "note": "",
+        "source": "raw/aave hourly (Aave v2/v3: DAI, USDC, USDT; USDe chỉ v3 từ 2024-06-06; cột allowlist C_aave_*)",
+        "src": "USDC",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "DAI",
+        "indirect": false,
+        "kind": "lending_link",
+        "note": "chỉ từ 2024-06-06",
+        "source": "raw/aave hourly (Aave v2/v3: DAI, USDC, USDT; USDe chỉ v3 từ 2024-06-06; cột allowlist C_aave_*)",
+        "src": "USDe",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDC",
+        "indirect": false,
+        "kind": "lending_link",
+        "note": "chỉ từ 2024-06-06",
+        "source": "raw/aave hourly (Aave v2/v3: DAI, USDC, USDT; USDe chỉ v3 từ 2024-06-06; cột allowlist C_aave_*)",
+        "src": "USDe",
+        "verified": false
+      },
+      {
+        "directed": false,
+        "dst": "USDT",
+        "indirect": false,
+        "kind": "lending_link",
+        "note": "chỉ từ 2024-06-06",
+        "source": "raw/aave hourly (Aave v2/v3: DAI, USDC, USDT; USDe chỉ v3 từ 2024-06-06; cột allowlist C_aave_*)",
+        "src": "USDe",
+        "verified": false
+      }
+    ],
+    "excluded": [
+      {
+        "dst": "DAI/USDC/USDT",
+        "kind": "shared_pool",
+        "reason": "pool UST-3CRV: raw/curve_ust trống, chưa thu (onchain_missing_sources)",
+        "src": "UST"
+      },
+      {
+        "dst": "USDC",
+        "kind": "collateral_exposure",
+        "reason": "FRAXBP / FRAX-USDC và collateral USDC của FRAX: không có dữ liệu pool",
+        "src": "FRAX"
+      },
+      {
+        "dst": "*",
+        "kind": "lending_link",
+        "reason": "không xuất hiện ở Aave/Uniswap/Maker trong bộ dữ liệu",
+        "src": "LUSD/FRAX/UST"
+      },
+      {
+        "dst": "*",
+        "kind": "shared_pool",
+        "reason": "không có pool Curve/Uniswap của USDe trong bộ dữ liệu",
+        "src": "USDe"
+      }
+    ],
+    "kinds": [
+      "shared_pool",
+      "collateral_exposure",
+      "lending_link"
+    ],
+    "verified_against_real_xy": false
+  },
+  "groups": {
+    "cohorts": {
+      "conclusions_from": "common",
+      "single_source": [
+        "own",
+        "common"
+      ],
+      "zero_percent_rule": "SPEC §19.1: coin có đúng 0% dữ liệu của nhóm thì loại khỏi lần chạy đơn nguồn đó"
+    },
+    "ladder": [
+      [
+        "L1",
+        [
+          "A"
+        ]
+      ],
+      [
+        "L2",
+        [
+          "A",
+          "B"
+        ]
+      ],
+      [
+        "L3",
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        "L4",
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      ],
+      [
+        "L5",
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E_macro"
+        ]
+      ],
+      [
+        "L6",
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E_macro",
+          "E_news"
+        ]
+      ]
+    ],
+    "logo": "FULL và FULL_MINUS_<nhóm> cho mỗi nhóm trong order",
+    "news_filter": {
+      "applies_to": [
+        "S6",
+        "L6-L5",
+        "FULL vs FULL_MINUS_E_news"
+      ],
+      "column": "E_news_coverage_status",
+      "ok_value": "OK",
+      "rule": "chỉ hàng OK; thiếu cột phủ => lỗi, không đoán"
+    },
+    "order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E_macro",
+      "E_news"
+    ],
+    "single_source": {
+      "S1": [
+        "A"
+      ],
+      "S2": [
+        "B"
+      ],
+      "S3": [
+        "C"
+      ],
+      "S4": [
+        "D"
+      ],
+      "S5": [
+        "E_macro"
+      ],
+      "S6": [
+        "E_news"
+      ]
+    },
+    "subgroup_to_group": {
+      "A:cexdex": "A",
+      "A:imb": "A",
+      "A:price": "A",
+      "B:curve3": "B",
+      "B:flow": "B",
+      "B:onchain": "B",
+      "C:aave": "C",
+      "C:frax": "C",
+      "C:liquity": "C",
+      "C:maker": "C",
+      "D:oracle": "D",
+      "D:reserve": "D",
+      "E:fred": "E_macro",
+      "E:macro": "E_macro",
+      "E:news": "E_news"
+    }
+  },
+  "metrics": {
+    "background_block_days": 30,
+    "bootstrap": "theo cụm hệ thống, ghép cặp khi so sánh",
+    "ece_bins": 10,
+    "event_region_days": 7,
+    "evidence_triangle": "(a) ΔPR-AUC trung vị theo cụm > 0; (b) CI95 ΔPR-AUC gộp không chứa 0; (c) lead ≥ +1h HOẶC ΔPR-AUC ≥ 0.02 HOẶC ECE ≤ -0.02",
+    "lookback_h": 24,
+    "min_pos_clusters": 5,
+    "min_pos_rows": 30,
+    "min_pos_rows_per_fold": 10,
+    "n_boot": 1000,
+    "sd_delta": 0.143,
+    "verdicts": [
+      "CONTRIBUTES",
+      "WEAK_EVIDENCE",
+      "NO_EVIDENCE",
+      "NEGATIVE",
+      "INSUFFICIENT_POWER"
+    ]
+  },
+  "models": {
+    "M0": {
+      "kind": "rule",
+      "params": {
+        "column": "A_dev_signed",
+        "missing_score": -1.0,
+        "transform": "abs"
+      },
+      "probabilistic": false,
+      "variants": {
+        "M0": {
+          "transform": "abs"
+        },
+        "M0_dir_down": {
+          "transform": "neg"
+        },
+        "M0_dir_up": {
+          "transform": "pos"
+        }
+      }
+    },
+    "M1": {
+      "isna_suffix": "__isna",
+      "kind": "logistic",
+      "params": {
+        "C": 1.0,
+        "class_weight": null,
+        "clip_hi": 99.9,
+        "clip_lo": 0.1,
+        "max_iter": 2000
+      },
+      "probabilistic": true
+    },
+    "M2": {
+      "early_stopping": false,
+      "kind": "lightgbm",
+      "nan_policy": "giữ NaN",
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 50,
+        "n_estimators": 200,
+        "num_leaves": 15,
+        "reg_lambda": 1.0,
+        "scale_pos_weight": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "probabilistic": true
+    },
+    "M2p": {
+      "early_stopping": false,
+      "kind": "xgboost",
+      "nan_policy": "giữ NaN",
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 1.0,
+        "n_estimators": 200,
+        "reg_lambda": 1.0,
+        "scale_pos_weight": 1.0,
+        "subsample": 0.8
+      },
+      "probabilistic": true
+    },
+    "M4a": {
+      "base": "M2",
+      "extra": "cột EF_has_<nhóm> = nhóm có ≥1 feature không-cờ khác NaN ở hàng đó",
+      "kind": "early_fusion",
+      "probabilistic": true
+    },
+    "M4b": {
+      "base": "M2 theo từng nhóm",
+      "inner_embargo_h": 24,
+      "inner_k": 4,
+      "inner_purge_h": 24,
+      "kind": "late_fusion",
+      "meta": "M1 trên logit(điểm OOF)",
+      "min_base_pos": 5,
+      "missing_modality": "NaN -> M1 điền trung bình train + cột __isna (D12)",
+      "prob_clip": 1e-06,
+      "probabilistic": true
+    }
+  },
+  "models_nn": {
+    "M3a": {
+      "early_stopping": false,
+      "input": "cửa sổ T giờ gần nhất của cùng coin (≤ t)",
+      "kind": "tcn",
+      "params": {
+        "batch_size": 512,
+        "device": "auto",
+        "dropout": 0.1,
+        "epochs": 8,
+        "grad_clip": 1.0,
+        "lr": 0.001,
+        "lstm_hidden": 32,
+        "num_threads": 2,
+        "pos_weight_cap": 30.0,
+        "tcn_channels": 32,
+        "tcn_dilations": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "tcn_kernel": 3,
+        "weight_decay": 0.0001,
+        "window": 24
+      },
+      "probabilistic": true
+    },
+    "M3b": {
+      "early_stopping": false,
+      "input": "cửa sổ T giờ gần nhất của cùng coin (≤ t)",
+      "kind": "lstm",
+      "params": {
+        "batch_size": 512,
+        "device": "auto",
+        "dropout": 0.1,
+        "epochs": 8,
+        "grad_clip": 1.0,
+        "lr": 0.001,
+        "lstm_hidden": 32,
+        "num_threads": 2,
+        "pos_weight_cap": 30.0,
+        "tcn_channels": 32,
+        "tcn_dilations": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "tcn_kernel": 3,
+        "weight_decay": 0.0001,
+        "window": 24
+      },
+      "probabilistic": true
+    },
+    "M3c": {
+      "note": "hybrid không làm (D13)",
+      "status": "SKIPPED_INSUFFICIENT_POWER"
+    },
+    "M5_sensitivity": {
+      "note": "chạy lại M5a/M5b với include_indirect=False (D14); báo cạnh đồ thị chính, không chọn bản tốt hơn"
+    },
+    "M5a": {
+      "early_stopping": false,
+      "graph": "edges.py",
+      "kind": "graphsage",
+      "params": {
+        "batch_size": 512,
+        "device": "auto",
+        "dropout": 0.2,
+        "epochs": 8,
+        "grad_clip": 1.0,
+        "heads": 2,
+        "hidden": 32,
+        "include_indirect": true,
+        "kinds": [
+          "shared_pool",
+          "collateral_exposure",
+          "lending_link"
+        ],
+        "layers": 2,
+        "lr": 0.001,
+        "num_threads": 2,
+        "pos_weight_cap": 30.0,
+        "weight_decay": 0.0001
+      },
+      "probabilistic": true
+    },
+    "M5b": {
+      "early_stopping": false,
+      "graph": "edges.py",
+      "kind": "gat",
+      "params": {
+        "batch_size": 512,
+        "device": "auto",
+        "dropout": 0.2,
+        "epochs": 8,
+        "grad_clip": 1.0,
+        "heads": 2,
+        "hidden": 32,
+        "include_indirect": true,
+        "kinds": [
+          "shared_pool",
+          "collateral_exposure",
+          "lending_link"
+        ],
+        "layers": 2,
+        "lr": 0.001,
+        "num_threads": 2,
+        "pos_weight_cap": 30.0,
+        "weight_decay": 0.0001
+      },
+      "probabilistic": true
+    },
+    "M5c": {
+      "note": "không làm (D13)",
+      "status": "SKIPPED_INSUFFICIENT_POWER"
+    },
+    "M5x": {
+      "kind": "per_coin_xgboost",
+      "params": {
+        "min_coin_pos": 5,
+        "xgb": {
+          "colsample_bytree": 0.8,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "min_child_weight": 1.0,
+          "n_estimators": 200,
+          "reg_lambda": 1.0,
+          "scale_pos_weight": 1.0,
+          "subsample": 0.8
+        }
+      },
+      "probabilistic": true,
+      "role": "baseline RQ3-E1: không dùng láng giềng; coin thiếu dương dùng mô hình gộp"
+    }
+  },
+  "not_yet_implemented": [
+    "SHAP/permutation"
+  ],
+  "open_decisions": [],
+  "schema": "train_v2_config/1",
+  "seed": 20261103,
+  "status": "PRE_GOLD_FROZEN"
+}
