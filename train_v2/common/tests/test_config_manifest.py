@@ -109,9 +109,10 @@ def test_script_make_config_check_and_write(tmp_path):
 def test_manifest_fixed_part_is_deterministic_and_has_no_environment():
     a, b = M.build_manifest(), M.build_manifest()
     assert a == b and "environment" not in a
-    assert a["synthetic_only"] is True and a["status"] == "PRE_GOLD_READY"       # không còn quyết định mở
+    gold = (paths.REPO / "data" / "GOLD_V1_APPROVED.md").is_file()               # trên máy Minh sau khi ký GOLD thì khác
+    assert a["synthetic_only"] is (not gold) and a["status"] == ("GOLD_READY" if gold else "PRE_GOLD_READY")
     assert a["inputs"]["xy"]["expected_sha256"] == paths.XY_V4_10_SHA256
-    assert a["inputs"]["gold_marker_present"] is False
+    assert a["inputs"]["gold_marker_present"] is gold
     assert a["config"]["sha256"] == C.config_sha256(C.build_config())
     assert a["code"]["n_files"] > 30 and all(len(v) == 64 for v in a["code"]["files"].values())
     assert "train_v2/common/runner.py" in a["code"]["files"] and not any("__pycache__" in k for k in a["code"]["files"])

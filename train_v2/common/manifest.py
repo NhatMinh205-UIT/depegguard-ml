@@ -38,7 +38,8 @@ def _source_files(root: Path) -> list[Path]:
 
 def code_hash(root: Path = paths.REPO) -> dict:
     """SHA256 của từng file .py (train_v2/, scripts/) và hash gộp (theo đường dẫn tương đối đã sắp xếp)."""
-    files = {p.relative_to(root).as_posix(): paths.sha256_file(p) for p in _source_files(root)}
+    # băm sau khi chuẩn hoá CRLF -> LF để git autocrlf trên Windows không làm lệch hash
+    files = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in _source_files(root)}
     agg = hashlib.sha256("\n".join(f"{k}  {v}" for k, v in sorted(files.items())).encode("utf-8")).hexdigest()
     return dict(n_files=len(files), tree_sha256=agg, files=files)
 
@@ -68,17 +69,19 @@ def git_info(root: Path = paths.REPO) -> dict:
 def build_manifest(*, root: Path = paths.REPO, include_environment: bool = False, extra: Optional[Mapping] = None) -> dict:
     cfg = C.build_config()
     docs = {d: (paths.sha256_file(root / d) if (root / d).is_file() else None) for d in DOCS}
+    gold = (root / "data" / "GOLD_V1_APPROVED.md").is_file()
     m: dict[str, Any] = dict(
         schema=SCHEMA,
-        status="PRE_GOLD_DRAFT" if cfg["open_decisions"] else "PRE_GOLD_READY",
-        synthetic_only=True,
-        note="Chưa có GOLD: manifest này chỉ ghi hash đầu vào kỳ vọng. XY thật chưa được đọc.",
+        status="PRE_GOLD_DRAFT" if cfg["open_decisions"] else ("GOLD_READY" if gold else "PRE_GOLD_READY"),
+        synthetic_only=not gold,
+        note=("Có GOLD_V1_APPROVED.md: manifest ghi hash đầu vào và mã tại thời điểm lập; cell_loader kiểm SHA XY khi đọc." if gold else
+              "Chưa có GOLD: manifest này chỉ ghi hash đầu vào kỳ vọng. XY thật chưa được đọc."),
         config=dict(path="configs/train_v2_config.json", sha256=C.config_sha256(cfg), open_decisions=cfg["open_decisions"], seed=cfg["seed"]),
         inputs=dict(
             xy=dict(name=paths.XY_NAME, expected_sha256=paths.XY_V4_10_SHA256, verified_by="cell_loader khi đọc (cần GOLD)"),
             eval_scoring_expected_sha256=paths.EVAL_SCORING_SHA256,
             allowlist=cfg["allowlist"], builder_policy_sha256=cfg["builder_policy_sha256"], docs=docs,
-            gold_marker_present=(root / "data" / "GOLD_V1_APPROVED.md").is_file(),
+            gold_marker_present=gold,
         ),
         code=code_hash(root),
     )
