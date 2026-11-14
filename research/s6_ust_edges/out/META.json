@@ -1,0 +1,33 @@
+{
+ "label": "S6_UST_EDGES — post-hoc THĂM DÒ; run1 giữ nguyên là kết quả chính",
+ "finished_utc": "2026-11-11T04:47:10+00:00",
+ "seed": 20261103,
+ "code_hash": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+ "hash_unchanged": true,
+ "isolation": {
+  "orig_isolated": [
+   "UST"
+  ],
+  "orig_isolated_direct": [
+   "FRAX",
+   "LUSD",
+   "UST"
+  ],
+  "new_isolated": [],
+  "new_isolated_direct": [
+   "FRAX",
+   "LUSD",
+   "UST"
+  ]
+ },
+ "cells": [
+  "R_n1_1pct_down_24h",
+  "R_n1_1pct_down_6h",
+  "R_n1_1pct_down_1h",
+  "R_n1_1pct_up_24h",
+  "R_n1_1pct_up_6h",
+  "R_n1_1pct_up_1h"
+ ],
+ "control": false,
+ "seed_variation": false
+}

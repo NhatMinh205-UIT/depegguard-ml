@@ -1,0 +1,7 @@
+scheme,universe,n_test_pos,n_test_pos_with_same_event_in_train,same_event_leak_frac
+loeo,matchedU,70,0,0.0
+loeo,full_scope,70,0,0.0
+block,matchedU,70,0,0.0
+block,full_scope,70,0,0.0
+random,matchedU,70,66,0.9428571428571428
+random,full_scope,70,66,0.9428571428571428

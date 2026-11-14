@@ -1,0 +1,3 @@
+cell,a,b,mean_abs_diff_nonTerra,max_abs_diff_nonTerra,mean_abs_diff_Terra,mean_abs_diff_UST_rows
+R_n1_1pct_up_1h,M5a_ust,M5a,0.00013105942348216483,0.47918372222228767,,0.00018138059663682824
+R_n1_1pct_up_1h,M5b_ust,M5b,0.0002784679922730609,0.48489792042039087,,0.00016786564235449775

@@ -1,0 +1,22 @@
+{
+  "label": "R_n1_1pct_down_6h",
+  "n_loeo_duplicate_rows_in_U": 0,
+  "5coin": {
+    "pr_auc_by_scheme": {
+      "loeo": 0.19424909169949944,
+      "block": 0.19424909169949944,
+      "random": 0.19464522449273025
+    },
+    "spread": 0.00039613279323080786,
+    "status": "CONTROL_VIOLATED"
+  },
+  "all": {
+    "pr_auc_by_scheme": {
+      "loeo": 0.3406529975506784,
+      "block": 0.3406529975506784,
+      "random": 0.3408417559669574
+    },
+    "spread": 0.00018875841627902235,
+    "status": "CONTROL_VIOLATED"
+  }
+}

@@ -1,0 +1,7 @@
+cell,config,model,scope,pr_auc,n_pos_rows
+R_n1_1pct_up_6h,cu,M5a,all,0.23590567435234314,60
+R_n1_1pct_up_6h,cu,M5a,5coin,0.00020623859766554114,18
+R_n1_1pct_up_6h,cu,M5a,4conn,0.00021612436643945554,18
+R_n1_1pct_up_6h,moi,M5a_ust,all,0.2824245916585496,60
+R_n1_1pct_up_6h,moi,M5a_ust,5coin,0.0002207330541698958,18
+R_n1_1pct_up_6h,moi,M5a_ust,4conn,0.00023200169928614704,18

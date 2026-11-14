@@ -1,0 +1,7 @@
+cell,check,max_abs_diff,ok
+R_n1_1pct_up_24h,M5a seed+0 vs run1,0.0,True
+R_n1_1pct_up_24h,M5b seed+0 vs run1,0.0,True
+R_n1_1pct_up_24h,M5x seed+0 vs run1,0.0,True
+R_n1_1pct_up_6h,M5a seed+0 vs run1,0.0,True
+R_n1_1pct_up_6h,M5b seed+0 vs run1,0.0,True
+R_n1_1pct_up_6h,M5x seed+0 vs run1,0.0,True

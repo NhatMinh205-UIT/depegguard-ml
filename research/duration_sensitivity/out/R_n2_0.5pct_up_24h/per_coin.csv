@@ -1,0 +1,29 @@
+set,n_rows,n_pos_rows,coin,pr_auc,recall_rows_fpr1,event_recall_fpr1,lead_time_median_fpr1,lead_time_p25_fpr1,lead_time_p75_fpr1,fa_rows_per_month_coin_fpr1,note,cohort,stage
+M0,27088,57,DAI,0.04692713233831379,0.3333333333333333,1.0,9.0,7.0,12.5,,,all,S1_baselines
+M0,8,0,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M0,687,643,LUSD,0.9749068351801597,0.9595645412130638,1.0,20.0,15.0,22.5,,,all,S1_baselines
+M0,28958,0,USDC,,,,,,,,không có hàng dương,all,S1_baselines
+M0,29188,48,USDT,0.002620908907743823,0.0625,1.0,2.0,2.0,2.0,,,all,S1_baselines
+M0,4343,22,USDe,0.38425198675810474,0.45454545454545453,1.0,10.0,10.0,10.0,,,all,S1_baselines
+M0,2013,96,UST,0.12361212419880149,1.0,1.0,24.0,24.0,24.0,,,all,S1_baselines
+M1,27088,57,DAI,0.05516073830396977,0.22807017543859648,0.6666666666666666,11.0,10.0,12.0,,,all,S1_baselines
+M1,8,0,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M1,687,643,LUSD,0.9358727980112329,0.9968895800933126,1.0,20.0,15.0,23.0,,,all,S1_baselines
+M1,28958,0,USDC,,,,,,,,không có hàng dương,all,S1_baselines
+M1,29188,48,USDT,0.0011922480321578674,0.0,0.0,,,,,,all,S1_baselines
+M1,4343,22,USDe,0.05626470157073099,0.0,0.0,,,,,,all,S1_baselines
+M1,2013,96,UST,0.047341183546143105,0.09375,1.0,4.0,3.0,5.0,,,all,S1_baselines
+M2,27088,57,DAI,0.21957005603673724,0.38596491228070173,1.0,16.0,12.5,16.5,,,all,S1_baselines
+M2,8,0,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M2,687,643,LUSD,0.9666086099365301,1.0,1.0,20.0,15.5,23.0,,,all,S1_baselines
+M2,28958,0,USDC,,,,,,,,không có hàng dương,all,S1_baselines
+M2,29188,48,USDT,0.0021414465422376133,0.020833333333333332,1.0,1.0,1.0,1.0,,,all,S1_baselines
+M2,4343,22,USDe,0.7508927889470909,0.7727272727272727,1.0,23.0,23.0,23.0,,,all,S1_baselines
+M2,2013,96,UST,0.051771691157253046,0.4479166666666667,1.0,24.0,24.0,24.0,,,all,S1_baselines
+M2p,27088,57,DAI,0.05176878610923463,0.19298245614035087,1.0,9.0,5.0,11.5,,,all,S1_baselines
+M2p,8,0,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M2p,687,643,LUSD,0.9822294975748664,1.0,1.0,20.0,15.5,23.0,,,all,S1_baselines
+M2p,28958,0,USDC,,,,,,,,không có hàng dương,all,S1_baselines
+M2p,29188,48,USDT,0.003162679959552349,0.041666666666666664,1.0,2.0,2.0,2.0,,,all,S1_baselines
+M2p,4343,22,USDe,0.5169202160911761,0.45454545454545453,1.0,10.0,10.0,10.0,,,all,S1_baselines
+M2p,2013,96,UST,0.07121964787336758,0.5729166666666666,1.0,24.0,24.0,24.0,,,all,S1_baselines

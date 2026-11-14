@@ -1,0 +1,9 @@
+{
+  "n_cells": 2,
+  "n_powered": 2,
+  "verdict_counts": {
+    "CONTRIBUTES": 2
+  },
+  "n_negative": 0,
+  "status": "ĐỔI: ở mọi ô đủ lực M2 hơn luật — kết luận chính KHÔNG bền theo ngưỡng"
+}

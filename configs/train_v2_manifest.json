@@ -78,6 +78,24 @@
     "seed": 20261103,
     "sha256": "4176a98bf65c5891670fa047c10b266506a03c0a3e60cf0c02432c0edf89a85a"
   },
+  "environment": {
+    "created_utc": "2026-11-05T10:07:20Z",
+    "git": {
+      "dirty": true,
+      "sha": "5fdc7b8cf6af39802837d7d7856630929d283d37"
+    },
+    "libs": {
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.4",
+      "pandas": "2.3.3",
+      "pyarrow": "26.0.1",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.15"
+  },
   "inputs": {
     "allowlist": {
       "codex_check": "WAIVED: Codex không khả dụng; Claude tự rà (không độc lập), đối chiếu chính sách builder",
@@ -98,15 +116,15 @@
       "docs/SPEC_SOURCE.md": "60e3f03cd4d07c87195ca12dcc2f4b44c3a2d19dca418a834cd21ba54e2c5423"
     },
     "eval_scoring_expected_sha256": "77a6c85f73ee52b89bcb12a915fa5a762592ba28ce9a961ca53eba7aaec9c2a8",
-    "gold_marker_present": false,
+    "gold_marker_present": true,
     "xy": {
       "expected_sha256": "6fb1e45fe4d17f7be55d6d9ce78cc90fe30a91b5f8dc6c63e68839b8c6f2a396",
       "name": "xy_1h_candidate_v4_10_news_v1_2.parquet",
       "verified_by": "cell_loader khi đọc (cần GOLD)"
     }
   },
-  "note": "Chưa có GOLD: manifest này chỉ ghi hash đầu vào kỳ vọng. XY thật chưa được đọc.",
+  "note": "Có GOLD_V1_APPROVED.md: manifest ghi hash đầu vào và mã tại thời điểm lập; cell_loader kiểm SHA XY khi đọc.",
   "schema": "train_v2_manifest/1",
-  "status": "PRE_GOLD_READY",
-  "synthetic_only": true
+  "status": "GOLD_READY",
+  "synthetic_only": false
 }

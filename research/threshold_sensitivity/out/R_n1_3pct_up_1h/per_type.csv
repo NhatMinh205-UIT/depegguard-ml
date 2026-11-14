@@ -1,0 +1,17 @@
+set,n_rows,n_pos_rows,type,coins,pr_auc,recall_rows_fpr1,event_recall_fpr1,lead_time_median_fpr1,lead_time_p25_fpr1,lead_time_p75_fpr1,fa_rows_per_month_coin_fpr1,note,cohort,stage
+M0,10252,21,crypto_collateralized,"DAI,LUSD",0.079261623862068,0.9523809523809523,1.0,10.0,1.0,17.0,,,all,S1_baselines
+M0,674,0,failed_algorithmic,UST,,,,,,,,không có hàng dương,all,S1_baselines
+M0,19210,0,fiat_backed,"USDC,USDT",,,,,,,,không có hàng dương,all,S1_baselines
+M0,251,0,hybrid_algorithmic,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M1,10252,21,crypto_collateralized,"DAI,LUSD",0.05908854939686002,1.0,1.0,10.0,1.0,17.0,,,all,S1_baselines
+M1,674,0,failed_algorithmic,UST,,,,,,,,không có hàng dương,all,S1_baselines
+M1,19210,0,fiat_backed,"USDC,USDT",,,,,,,,không có hàng dương,all,S1_baselines
+M1,251,0,hybrid_algorithmic,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M2,10252,21,crypto_collateralized,"DAI,LUSD",0.05604812781030358,1.0,1.0,10.0,1.0,17.0,,,all,S1_baselines
+M2,674,0,failed_algorithmic,UST,,,,,,,,không có hàng dương,all,S1_baselines
+M2,19210,0,fiat_backed,"USDC,USDT",,,,,,,,không có hàng dương,all,S1_baselines
+M2,251,0,hybrid_algorithmic,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M2p,10252,21,crypto_collateralized,"DAI,LUSD",0.07076283511273067,1.0,1.0,10.0,1.0,17.0,,,all,S1_baselines
+M2p,674,0,failed_algorithmic,UST,,,,,,,,không có hàng dương,all,S1_baselines
+M2p,19210,0,fiat_backed,"USDC,USDT",,,,,,,,không có hàng dương,all,S1_baselines
+M2p,251,0,hybrid_algorithmic,FRAX,,,,,,,,không có hàng dương,all,S1_baselines

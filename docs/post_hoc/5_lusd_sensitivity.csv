@@ -1,0 +1,9 @@
+base,horizon,model,pr_full,pr_no_lusd_only,n_lusd_only_folds,n_rows_removed,n_pos_removed
+R_n1_1pct_down,6,M0,0.1298,0.1029,4,4734,11
+R_n1_1pct_down,6,M0_dir_down,0.3406,0.2518,4,4734,11
+R_n1_1pct_down,6,M2,0.3864,0.4548,4,4734,11
+R_n1_1pct_down,6,M2p,0.3883,0.39,4,4734,11
+R_n1_1pct_down,24,M0,0.2849,0.2227,4,4719,41
+R_n1_1pct_down,24,M0_dir_down,0.4232,0.2846,4,4719,41
+R_n1_1pct_down,24,M2,0.4235,0.4505,4,4719,41
+R_n1_1pct_down,24,M2p,0.4552,0.4563,4,4719,41

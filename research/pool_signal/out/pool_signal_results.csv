@@ -1,0 +1,17 @@
+horizon_h,source,name,n_pos_total,n_pos_detected,lead_episode_h,fa_hours,n_neg,lead_episode_full_h
+24,model,M0_dir_fpr1,24,24,45.0,21,144,
+24,model,M0_dir_fpr5,24,24,48.0,24,144,
+24,model,M2_fpr1,24,24,47.0,53,144,
+24,model,M2_fpr5,24,24,115.0,123,144,
+24,pool,P995,24,6,2.0,9,144,2.0
+24,pool,P990,24,0,,2,144,
+24,pool,S60,24,22,21.0,17,144,21.0
+24,pool,S70,24,1,,8,144,
+6,model,M0_dir_fpr1,6,6,45.0,39,162,
+6,model,M0_dir_fpr5,6,6,48.0,42,162,
+6,model,M2_fpr1,6,6,46.0,61,162,
+6,model,M2_fpr5,6,6,49.0,145,162,
+6,pool,P995,6,4,2.0,11,162,2.0
+6,pool,P990,6,0,,2,162,
+6,pool,S60,6,6,21.0,33,162,21.0
+6,pool,S70,6,0,,9,162,

@@ -1,0 +1,17 @@
+{
+  "label": "LOGO_5COIN \u2014 post-hoc, ki\u1ec3m l\u1ea1i k\u1ebft lu\u1eadn nh\u00f3m ngu\u1ed3n c\u1ee7a S3 tr\u00ean ph\u1ea1m vi 5coin; kh\u00f4ng d\u00f9ng ch\u1ecdn l\u1ea1i m\u00f4 h\u00ecnh (SPEC \u00a715)",
+  "mode": "real",
+  "seconds": 224.2,
+  "n_rows": 199441,
+  "n_pos": 209,
+  "n_boot": 1000,
+  "repro": {
+    "checked": true,
+    "ref": "data\\evaluation\\train_v2\\run1\\S1_baselines\\R_n1_1pct_down_6h\\oof\\M2.parquet",
+    "same_rows": true,
+    "max_abs_score_diff": 0.0,
+    "max_abs_theta_diff": 0.0,
+    "passed": true
+  },
+  "finished_utc": "2026-11-10T19:13:12.529471+00:00"
+}

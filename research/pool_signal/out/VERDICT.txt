@@ -1,0 +1,3 @@
+HỖN HỢP
+luật thỏa cả hai: []
+luật thỏa một: ['P995', 'P990', 'S60', 'S70']

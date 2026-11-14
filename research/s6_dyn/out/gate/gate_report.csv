@@ -1,0 +1,9 @@
+gate,cell,model,detail,max_abs_diff,ok
+G3 hash train_v2,-,-,faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1,0.0,True
+G1 w≡1 == run1,R_n1_1pct_down_24h,M5a_dyn,"9446 hàng, 0 lệch khóa, 158s",0.0,True
+G1 w≡1 == run1,R_n1_1pct_down_24h,M5b_dyn,"9446 hàng, 0 lệch khóa, 168s",0.0,True
+G1 w≡1 == run1,R_n1_1pct_down_6h,M5a_dyn,"9505 hàng, 0 lệch khóa, 150s",0.0,True
+G1 w≡1 == run1,R_n1_1pct_down_6h,M5b_dyn,"9505 hàng, 0 lệch khóa, 169s",0.0,True
+"G2 tất định (w động, 2 lần)",R_n1_1pct_down_6h,M5a_dyn,9505 hàng,0.0,True
+"G2 tất định (w động, 2 lần)",R_n1_1pct_down_6h,M5b_dyn,9505 hàng,0.0,True
+G4 nhân quả,-,-,kiểm trong _batch: mọi hàng dùng cho w đúng giờ t (RuntimeError nếu vi phạm); XY as-of theo G-gates của dữ liệu,0.0,True

@@ -1,0 +1,313 @@
+base,horizon,set,n_rows,n_pos_rows,type,coins,pr_auc,recall_rows_fpr1,event_recall_fpr1,lead_time_median_fpr1,lead_time_p25_fpr1,lead_time_p75_fpr1,fa_rows_per_month_coin_fpr1,cohort,note,stage,model
+R_n1_1pct_down,1,M0,3109,7,crypto_collateralized,"DAI,LUSD",0.0368126365032586,1.0,1.0,10.0,2.0,15.5,,all,,S1_baselines,
+R_n1_1pct_down,1,M0,168,1,failed_algorithmic,UST,0.3333333333333333,1.0,1.0,22.0,22.0,22.0,,all,,S1_baselines,
+R_n1_1pct_down,1,M0,5682,3,fiat_backed,"USDC,USDT",0.1106227106227106,1.0,1.0,3.0,2.5,8.0,,all,,S1_baselines,
+R_n1_1pct_down,1,M0,202,2,hybrid_algorithmic,FRAX,0.3333333333333333,1.0,1.0,7.0,4.5,9.5,,all,,S1_baselines,
+R_n1_1pct_down,1,M0,672,1,synthetic,USDe,0.0019920318725099,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,1,M1,3109,7,crypto_collateralized,"DAI,LUSD",0.1203012949941941,0.8571428571428571,0.8571428571428571,6.5,1.5,17.5,,all,,S1_baselines,
+R_n1_1pct_down,1,M1,168,1,failed_algorithmic,UST,0.1428571428571428,1.0,1.0,24.0,24.0,24.0,,all,,S1_baselines,
+R_n1_1pct_down,1,M1,5682,3,fiat_backed,"USDC,USDT",0.4833333333333333,1.0,1.0,17.0,10.5,20.5,,all,,S1_baselines,
+R_n1_1pct_down,1,M1,202,2,hybrid_algorithmic,FRAX,0.0462962962962962,1.0,1.0,13.0,7.5,18.5,,all,,S1_baselines,
+R_n1_1pct_down,1,M1,672,1,synthetic,USDe,0.001841620626151,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,1,M2,3109,7,crypto_collateralized,"DAI,LUSD",0.0952746403017977,1.0,1.0,10.0,1.5,17.0,,all,,S1_baselines,
+R_n1_1pct_down,1,M2,168,1,failed_algorithmic,UST,0.125,1.0,1.0,24.0,24.0,24.0,,all,,S1_baselines,
+R_n1_1pct_down,1,M2,5682,3,fiat_backed,"USDC,USDT",0.6875,1.0,1.0,17.0,10.0,20.5,,all,,S1_baselines,
+R_n1_1pct_down,1,M2,202,2,hybrid_algorithmic,FRAX,0.2261904761904761,1.0,1.0,7.5,4.75,10.25,,all,,S1_baselines,
+R_n1_1pct_down,1,M2,672,1,synthetic,USDe,0.0018587360594795,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,1,M2p,3109,7,crypto_collateralized,"DAI,LUSD",0.0655812689650335,1.0,1.0,10.0,1.5,17.0,,all,,S1_baselines,
+R_n1_1pct_down,1,M2p,168,1,failed_algorithmic,UST,0.0833333333333333,1.0,1.0,24.0,24.0,24.0,,all,,S1_baselines,
+R_n1_1pct_down,1,M2p,5682,3,fiat_backed,"USDC,USDT",0.5676037483266398,1.0,1.0,15.0,9.0,16.0,,all,,S1_baselines,
+R_n1_1pct_down,1,M2p,202,2,hybrid_algorithmic,FRAX,0.08125,1.0,1.0,9.0,5.5,12.5,,all,,S1_baselines,
+R_n1_1pct_down,1,M2p,672,1,synthetic,USDe,0.0018050541516245,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,6,M0,2927,29,crypto_collateralized,"DAI,LUSD",0.1764552980201145,0.8620689655172413,1.0,5.0,3.0,14.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M0,168,6,failed_algorithmic,UST,0.2909626922784818,1.0,1.0,24.0,24.0,24.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M0,5682,18,fiat_backed,"USDC,USDT",0.0776163078802733,0.8333333333333334,1.0,9.0,6.5,11.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M0,56,11,hybrid_algorithmic,FRAX,0.4641988750772941,0.7272727272727273,1.0,7.5,4.75,10.25,,all,,S1_baselines,
+R_n1_1pct_down,6,M0,672,6,synthetic,USDe,0.006968665526558,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,6,M1,2927,29,crypto_collateralized,"DAI,LUSD",0.3707232680778969,0.6206896551724138,0.8888888888888888,5.5,3.25,15.5,,all,,S1_baselines,
+R_n1_1pct_down,6,M1,168,6,failed_algorithmic,UST,0.0244373018020119,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,6,M1,5682,18,fiat_backed,"USDC,USDT",0.0290895441268475,0.3888888888888889,0.6666666666666666,13.5,8.25,18.75,,all,,S1_baselines,
+R_n1_1pct_down,6,M1,56,11,hybrid_algorithmic,FRAX,0.1612677929760041,0.7272727272727273,1.0,9.0,7.0,11.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M1,672,6,synthetic,USDe,0.0060623961375726,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,6,M2,2927,29,crypto_collateralized,"DAI,LUSD",0.5325592208833616,0.896551724137931,1.0,5.0,3.0,14.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M2,168,6,failed_algorithmic,UST,0.1683126786067962,1.0,1.0,24.0,24.0,24.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M2,5682,18,fiat_backed,"USDC,USDT",0.4395507761724007,0.8888888888888888,1.0,17.0,11.0,20.5,,all,,S1_baselines,
+R_n1_1pct_down,6,M2,56,11,hybrid_algorithmic,FRAX,0.3395507062549738,1.0,1.0,9.0,7.0,11.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M2,672,6,synthetic,USDe,0.0088690868518889,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,6,M2p,2927,29,crypto_collateralized,"DAI,LUSD",0.5172054521100347,0.8275862068965517,1.0,5.0,2.0,14.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M2p,168,6,failed_algorithmic,UST,0.2548408057179987,1.0,1.0,24.0,24.0,24.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M2p,5682,18,fiat_backed,"USDC,USDT",0.303607445290712,0.8333333333333334,1.0,18.0,11.0,21.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M2p,56,11,hybrid_algorithmic,FRAX,0.6149800466057597,1.0,1.0,9.0,7.0,11.0,,all,,S1_baselines,
+R_n1_1pct_down,6,M2p,672,6,synthetic,USDe,0.0090726929354755,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,24,M0,2898,98,crypto_collateralized,"DAI,LUSD",0.5464054397556528,0.7448979591836735,1.0,19.0,14.0,23.0,,all,,S1_baselines,
+R_n1_1pct_down,24,M0,168,24,failed_algorithmic,UST,0.4783204850520961,1.0,1.0,24.0,24.0,24.0,,all,,S1_baselines,
+R_n1_1pct_down,24,M0,5682,72,fiat_backed,"USDC,USDT",0.0661523886750599,0.3611111111111111,1.0,10.0,7.0,11.5,,all,,S1_baselines,
+R_n1_1pct_down,24,M0,26,26,hybrid_algorithmic,FRAX,1.0,0.5384615384615384,1.0,7.5,4.75,10.25,,all,,S1_baselines,
+R_n1_1pct_down,24,M0,672,24,synthetic,USDe,0.0263784051683639,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,24,M1,2898,98,crypto_collateralized,"DAI,LUSD",0.5696705436643803,0.6326530612244898,0.8888888888888888,22.0,14.75,23.25,,all,,S1_baselines,
+R_n1_1pct_down,24,M1,168,24,failed_algorithmic,UST,0.078065714331336,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,24,M1,5682,72,fiat_backed,"USDC,USDT",0.0603592212589272,0.2083333333333333,0.3333333333333333,24.0,24.0,24.0,,all,,S1_baselines,
+R_n1_1pct_down,24,M1,26,26,hybrid_algorithmic,FRAX,1.0,0.1538461538461538,1.0,5.0,5.0,5.0,,all,,S1_baselines,
+R_n1_1pct_down,24,M1,672,24,synthetic,USDe,0.024026029296123,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,24,M2,2898,98,crypto_collateralized,"DAI,LUSD",0.6243012996258548,0.7857142857142857,1.0,22.0,14.0,23.0,,all,,S1_baselines,
+R_n1_1pct_down,24,M2,168,24,failed_algorithmic,UST,0.4864855251963167,1.0,1.0,24.0,24.0,24.0,,all,,S1_baselines,
+R_n1_1pct_down,24,M2,5682,72,fiat_backed,"USDC,USDT",0.1368965180618364,0.5833333333333334,1.0,17.0,10.5,20.5,,all,,S1_baselines,
+R_n1_1pct_down,24,M2,26,26,hybrid_algorithmic,FRAX,1.0,1.0,1.0,14.5,9.75,19.25,,all,,S1_baselines,
+R_n1_1pct_down,24,M2,672,24,synthetic,USDe,0.0220350326718442,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_down,24,M2p,2898,98,crypto_collateralized,"DAI,LUSD",0.665740660558023,0.7857142857142857,1.0,22.0,14.0,23.0,,all,,S1_baselines,
+R_n1_1pct_down,24,M2p,168,24,failed_algorithmic,UST,0.3999425059227196,1.0,1.0,24.0,24.0,24.0,,all,,S1_baselines,
+R_n1_1pct_down,24,M2p,5682,72,fiat_backed,"USDC,USDT",0.1933573294655612,0.6111111111111112,1.0,17.0,10.5,20.5,,all,,S1_baselines,
+R_n1_1pct_down,24,M2p,26,26,hybrid_algorithmic,FRAX,1.0,1.0,1.0,14.5,9.75,19.25,,all,,S1_baselines,
+R_n1_1pct_down,24,M2p,672,24,synthetic,USDe,0.0244238951552046,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_up,1,M0,22551,13,crypto_collateralized,"DAI,LUSD",0.0511240409343111,0.9230769230769232,0.8888888888888888,14.0,4.75,15.5,,all,,S1_baselines,
+R_n1_1pct_up,1,M0,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,1,M0,44443,1,fiat_backed,"USDC,USDT",0.0113636363636363,1.0,1.0,2.0,2.0,2.0,,all,,S1_baselines,
+R_n1_1pct_up,1,M0,514,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,1,M0,2110,1,synthetic,USDe,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,,all,,S1_baselines,
+R_n1_1pct_up,1,M1,22551,13,crypto_collateralized,"DAI,LUSD",0.0565771461927453,0.9230769230769232,0.8888888888888888,15.0,2.0,17.0,,all,,S1_baselines,
+R_n1_1pct_up,1,M1,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,1,M1,44443,1,fiat_backed,"USDC,USDT",0.0038910505836575,1.0,1.0,3.0,3.0,3.0,,all,,S1_baselines,
+R_n1_1pct_up,1,M1,514,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,1,M1,2110,1,synthetic,USDe,0.5,1.0,1.0,1.0,1.0,1.0,,all,,S1_baselines,
+R_n1_1pct_up,1,M2,22551,13,crypto_collateralized,"DAI,LUSD",0.0863786452562896,0.9230769230769232,0.8888888888888888,14.0,4.75,15.5,,all,,S1_baselines,
+R_n1_1pct_up,1,M2,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,1,M2,44443,1,fiat_backed,"USDC,USDT",0.04,1.0,1.0,3.0,3.0,3.0,,all,,S1_baselines,
+R_n1_1pct_up,1,M2,514,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,1,M2,2110,1,synthetic,USDe,0.0019011406844106,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_up,1,M2p,22551,13,crypto_collateralized,"DAI,LUSD",0.0971566557650096,0.9230769230769232,0.8888888888888888,13.0,2.0,15.0,,all,,S1_baselines,
+R_n1_1pct_up,1,M2p,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,1,M2p,44443,1,fiat_backed,"USDC,USDT",0.0011682242990654,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_up,1,M2p,514,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,1,M2p,2110,1,synthetic,USDe,0.0120481927710843,0.0,0.0,6.0,6.0,6.0,,all,,S1_baselines,
+R_n1_1pct_up,6,M0,22178,48,crypto_collateralized,"DAI,LUSD",0.1925005278857942,0.9375,0.9333333333333332,5.0,3.25,6.0,,all,,S1_baselines,
+R_n1_1pct_up,6,M0,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,6,M0,44393,6,fiat_backed,"USDC,USDT",0.0066205391093578,0.5,1.0,3.0,3.0,3.0,,all,,S1_baselines,
+R_n1_1pct_up,6,M0,51,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,6,M0,1960,6,synthetic,USDe,0.2568958818958818,1.0,1.0,11.0,11.0,11.0,,all,,S1_baselines,
+R_n1_1pct_up,6,M1,22178,48,crypto_collateralized,"DAI,LUSD",0.5887852739471284,0.875,0.9333333333333332,4.5,2.25,6.0,,all,,S1_baselines,
+R_n1_1pct_up,6,M1,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,6,M1,44393,6,fiat_backed,"USDC,USDT",0.000422470462552,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_up,6,M1,51,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,6,M1,1960,6,synthetic,USDe,0.0035786626232752,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_up,6,M2,22178,48,crypto_collateralized,"DAI,LUSD",0.4458014388126761,0.9166666666666666,1.0,5.0,2.5,6.0,,all,,S1_baselines,
+R_n1_1pct_up,6,M2,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,6,M2,44393,6,fiat_backed,"USDC,USDT",0.0295895213664817,0.5,1.0,3.0,3.0,3.0,,all,,S1_baselines,
+R_n1_1pct_up,6,M2,51,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,6,M2,1960,6,synthetic,USDe,0.0179113513395005,0.8333333333333334,1.0,16.0,16.0,16.0,,all,,S1_baselines,
+R_n1_1pct_up,6,M2p,22178,48,crypto_collateralized,"DAI,LUSD",0.4959544175591477,0.9375,1.0,5.0,2.5,6.0,,all,,S1_baselines,
+R_n1_1pct_up,6,M2p,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,6,M2p,44393,6,fiat_backed,"USDC,USDT",0.0082725957693816,0.5,1.0,3.0,3.0,3.0,,all,,S1_baselines,
+R_n1_1pct_up,6,M2p,51,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,6,M2p,1960,6,synthetic,USDe,0.0648847900615962,0.8333333333333334,1.0,9.0,9.0,9.0,,all,,S1_baselines,
+R_n1_1pct_up,24,M0,21834,207,crypto_collateralized,"DAI,LUSD",0.4420939199641718,0.8405797101449275,0.9615384615384616,19.0,15.0,22.0,,all,,S1_baselines,
+R_n1_1pct_up,24,M0,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,24,M0,44214,24,fiat_backed,"USDC,USDT",0.0019838737992466,0.125,1.0,3.0,3.0,3.0,,all,,S1_baselines,
+R_n1_1pct_up,24,M0,4,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,24,M0,1825,23,synthetic,USDe,0.2590232178339652,0.5217391304347826,1.0,12.0,12.0,12.0,,all,,S1_baselines,
+R_n1_1pct_up,24,M1,21834,207,crypto_collateralized,"DAI,LUSD",0.7614219747460428,0.8115942028985508,0.9615384615384616,20.0,15.0,22.0,,all,,S1_baselines,
+R_n1_1pct_up,24,M1,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,24,M1,44214,24,fiat_backed,"USDC,USDT",0.0008719081385885,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_up,24,M1,4,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,24,M1,1825,23,synthetic,USDe,0.1588656950819659,0.1304347826086956,1.0,4.0,4.0,4.0,,all,,S1_baselines,
+R_n1_1pct_up,24,M2,21834,207,crypto_collateralized,"DAI,LUSD",0.795567448661274,0.8840579710144928,0.9615384615384616,20.0,15.0,22.0,,all,,S1_baselines,
+R_n1_1pct_up,24,M2,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,24,M2,44214,24,fiat_backed,"USDC,USDT",0.0010060425998058,0.0833333333333333,1.0,2.0,2.0,2.0,,all,,S1_baselines,
+R_n1_1pct_up,24,M2,4,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,24,M2,1825,23,synthetic,USDe,0.0584677234188801,0.0,0.0,,,,,all,,S1_baselines,
+R_n1_1pct_up,24,M2p,21834,207,crypto_collateralized,"DAI,LUSD",0.827697452490067,0.8840579710144928,0.9615384615384616,20.0,15.0,22.0,,all,,S1_baselines,
+R_n1_1pct_up,24,M2p,1868,0,failed_algorithmic,UST,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,24,M2p,44214,24,fiat_backed,"USDC,USDT",0.0017160781432892,0.125,1.0,3.0,3.0,3.0,,all,,S1_baselines,
+R_n1_1pct_up,24,M2p,4,0,hybrid_algorithmic,FRAX,,,,,,,,all,không có hàng dương,S1_baselines,
+R_n1_1pct_up,24,M2p,1825,23,synthetic,USDe,0.0754563258824629,0.1304347826086956,1.0,3.0,3.0,3.0,,all,,S1_baselines,
+R_n1_1pct_down,1,S1,3109,7,crypto_collateralized,"DAI,LUSD",0.2467365275920093,1.0,1.0,3.0,1.5,15.0,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S1,5682,3,fiat_backed,"USDC,USDT",0.3833333333333333,1.0,1.0,8.0,5.5,10.5,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S1,202,2,hybrid_algorithmic,FRAX,0.5833333333333333,1.0,1.0,7.5,4.75,10.25,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S1,672,1,synthetic,USDe,0.0019230769230769,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S2,3109,7,crypto_collateralized,"DAI,LUSD",0.0881030352826016,0.7142857142857143,0.7142857142857143,6.0,1.0,10.0,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S2,5682,3,fiat_backed,"USDC,USDT",0.0347259876297366,0.6666666666666666,0.6666666666666666,1.0,1.0,8.5,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S2,202,2,hybrid_algorithmic,FRAX,0.0682803468208092,0.5,0.5,5.0,5.0,5.0,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S2,672,1,synthetic,USDe,0.0070921985815602,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S3,3109,7,crypto_collateralized,"DAI,LUSD",0.0371187176205906,0.2857142857142857,0.2857142857142857,20.0,11.0,21.0,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S3,5682,3,fiat_backed,"USDC,USDT",0.000777970072556,0.0,0.0,17.0,17.0,17.0,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S3,202,2,hybrid_algorithmic,FRAX,0.0089481946624803,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S3,672,1,synthetic,USDe,0.0019011406844106,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S4,3109,7,crypto_collateralized,"DAI,LUSD",0.0144694801737888,0.4285714285714285,0.4285714285714285,15.5,11.0,18.25,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S4,5682,3,fiat_backed,"USDC,USDT",0.2009910802775024,0.6666666666666666,0.6666666666666666,10.0,5.5,13.0,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S4,202,2,hybrid_algorithmic,FRAX,0.1862745098039215,1.0,1.0,8.5,4.75,12.25,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S4,672,1,synthetic,USDe,0.001937984496124,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S5,3109,7,crypto_collateralized,"DAI,LUSD",0.006988078377468,0.1428571428571428,0.1428571428571428,12.0,10.5,16.0,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S5,5682,3,fiat_backed,"USDC,USDT",0.0006765139288163,0.0,0.0,20.0,18.0,22.0,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S5,202,2,hybrid_algorithmic,FRAX,0.0085965541995692,0.0,0.0,10.0,10.0,10.0,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S5,672,1,synthetic,USDe,0.0024509803921568,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S6,3109,7,crypto_collateralized,"DAI,LUSD",0.0019541629021573,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S6,5682,3,fiat_backed,"USDC,USDT",0.0006618793606272,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S6,202,2,hybrid_algorithmic,FRAX,0.0106684825785949,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S6,672,1,synthetic,USDe,0.0023094688221709,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S_FULL,3109,7,crypto_collateralized,"DAI,LUSD",0.099416832123599,1.0,1.0,10.0,1.5,15.5,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S_FULL,5682,3,fiat_backed,"USDC,USDT",0.5344827586206896,1.0,1.0,9.0,6.0,13.0,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S_FULL,202,2,hybrid_algorithmic,FRAX,0.25,1.0,1.0,7.5,4.75,10.25,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S_FULL,672,1,synthetic,USDe,0.0023809523809523,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S_FULL@OK,3109,7,crypto_collateralized,"DAI,LUSD",0.0957587557086944,1.0,1.0,10.0,1.5,15.5,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S_FULL@OK,5682,3,fiat_backed,"USDC,USDT",0.5277777777777778,1.0,1.0,12.0,7.5,14.5,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S_FULL@OK,202,2,hybrid_algorithmic,FRAX,0.1042780748663101,1.0,1.0,7.5,4.75,10.25,,common,,S2_single_source,M2
+R_n1_1pct_down,1,S_FULL@OK,672,1,synthetic,USDe,0.0024509803921568,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S1,2927,29,crypto_collateralized,"DAI,LUSD",0.448229924661625,0.8275862068965517,1.0,5.0,3.0,14.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S1,5682,18,fiat_backed,"USDC,USDT",0.1305334944742905,0.7777777777777778,1.0,17.0,10.0,20.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S1,56,11,hybrid_algorithmic,FRAX,0.2549327795639974,0.7272727272727273,1.0,7.5,4.75,10.25,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S1,672,6,synthetic,USDe,0.0068013255567779,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S2,2927,29,crypto_collateralized,"DAI,LUSD",0.5816402161668263,0.5862068965517241,0.7777777777777778,5.5,3.25,15.5,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S2,5682,18,fiat_backed,"USDC,USDT",0.1319875660283312,0.6111111111111112,0.6666666666666666,20.0,18.0,22.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S2,56,11,hybrid_algorithmic,FRAX,0.5879212056351094,1.0,1.0,9.0,7.0,11.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S2,672,6,synthetic,USDe,0.0063482931585982,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S3,2927,29,crypto_collateralized,"DAI,LUSD",0.3082247855465981,0.7931034482758621,0.8888888888888888,5.5,3.25,15.5,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S3,5682,18,fiat_backed,"USDC,USDT",0.0028181523753174,0.0,0.0,24.0,24.0,24.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S3,56,11,hybrid_algorithmic,FRAX,0.1659648380481898,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S3,672,6,synthetic,USDe,0.007249425359668,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S4,2927,29,crypto_collateralized,"DAI,LUSD",0.1082992932933435,0.5172413793103449,0.5555555555555556,2.0,1.0,14.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S4,5682,18,fiat_backed,"USDC,USDT",0.0353021412636831,0.6111111111111112,1.0,14.0,9.0,19.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S4,56,11,hybrid_algorithmic,FRAX,0.2348278669096776,0.7272727272727273,1.0,7.5,4.75,10.25,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S4,672,6,synthetic,USDe,0.0067135885850691,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S5,2927,29,crypto_collateralized,"DAI,LUSD",0.0255627843992484,0.3448275862068966,0.3333333333333333,20.0,12.5,22.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S5,5682,18,fiat_backed,"USDC,USDT",0.0062659515817434,0.3333333333333333,0.3333333333333333,24.0,20.5,24.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S5,56,11,hybrid_algorithmic,FRAX,0.2804224671564073,0.5454545454545454,0.5,12.0,12.0,12.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S5,672,6,synthetic,USDe,0.0095336424543178,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S6,2927,29,crypto_collateralized,"DAI,LUSD",0.0072457216216485,0.0,0.0,24.0,24.0,24.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S6,5682,18,fiat_backed,"USDC,USDT",0.0025427592917026,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S6,56,11,hybrid_algorithmic,FRAX,0.1296273018923356,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S6,672,6,synthetic,USDe,0.0065612283510052,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S_FULL,2927,29,crypto_collateralized,"DAI,LUSD",0.627513198357817,0.896551724137931,1.0,5.0,3.0,14.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S_FULL,5682,18,fiat_backed,"USDC,USDT",0.3008613922141419,0.8888888888888888,1.0,16.0,10.0,20.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S_FULL,56,11,hybrid_algorithmic,FRAX,0.357402203119667,1.0,1.0,9.0,7.0,11.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S_FULL,672,6,synthetic,USDe,0.008923974408116,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S_FULL@OK,2927,29,crypto_collateralized,"DAI,LUSD",0.6543098289557614,0.896551724137931,1.0,5.0,3.0,14.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S_FULL@OK,5682,18,fiat_backed,"USDC,USDT",0.3335962380683584,0.8888888888888888,1.0,16.0,10.0,20.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S_FULL@OK,56,11,hybrid_algorithmic,FRAX,0.3127452376484884,1.0,1.0,9.0,7.0,11.0,,common,,S2_single_source,M2
+R_n1_1pct_down,6,S_FULL@OK,672,6,synthetic,USDe,0.0093943223825762,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S1,2898,98,crypto_collateralized,"DAI,LUSD",0.6648614770463123,0.7959183673469388,1.0,22.0,14.0,23.0,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S1,5682,72,fiat_backed,"USDC,USDT",0.1860886406657094,0.5,1.0,18.0,10.5,20.5,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S1,26,26,hybrid_algorithmic,FRAX,1.0,1.0,1.0,14.5,9.75,19.25,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S1,672,24,synthetic,USDe,0.0206045919247992,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S2,2898,98,crypto_collateralized,"DAI,LUSD",0.6747631816328356,0.7959183673469388,1.0,22.0,14.0,23.0,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S2,5682,72,fiat_backed,"USDC,USDT",0.1366539339796279,0.25,0.6666666666666666,9.0,5.5,12.5,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S2,26,26,hybrid_algorithmic,FRAX,1.0,1.0,1.0,14.5,9.75,19.25,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S2,672,24,synthetic,USDe,0.0251984641121384,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S3,2898,98,crypto_collateralized,"DAI,LUSD",0.4060052466065381,0.7551020408163265,0.8888888888888888,22.0,17.75,23.25,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S3,5682,72,fiat_backed,"USDC,USDT",0.0103966640394158,0.0416666666666666,0.6666666666666666,13.0,7.5,18.5,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S3,26,26,hybrid_algorithmic,FRAX,1.0,0.1923076923076923,0.5,5.0,5.0,5.0,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S3,672,24,synthetic,USDe,0.0317328078267088,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S4,2898,98,crypto_collateralized,"DAI,LUSD",0.171704422886589,0.3775510204081632,0.6666666666666666,15.5,7.25,18.5,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S4,5682,72,fiat_backed,"USDC,USDT",0.018683447702137,0.25,1.0,14.0,7.5,15.0,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S4,26,26,hybrid_algorithmic,FRAX,1.0,0.5384615384615384,1.0,9.0,5.5,12.5,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S4,672,24,synthetic,USDe,0.0240575604935797,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S5,2898,98,crypto_collateralized,"DAI,LUSD",0.0302808126295376,0.0612244897959183,0.1111111111111111,6.0,6.0,6.0,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S5,5682,72,fiat_backed,"USDC,USDT",0.0086583220757657,0.0555555555555555,0.3333333333333333,5.0,5.0,5.0,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S5,26,26,hybrid_algorithmic,FRAX,1.0,0.2307692307692307,0.5,7.0,7.0,7.0,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S5,672,24,synthetic,USDe,0.0226991735589706,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S6,2898,98,crypto_collateralized,"DAI,LUSD",0.045264476775583,0.0408163265306122,0.1111111111111111,22.0,22.0,22.0,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S6,5682,72,fiat_backed,"USDC,USDT",0.011619632750628,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S6,26,26,hybrid_algorithmic,FRAX,1.0,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S6,672,24,synthetic,USDe,0.0201541779166296,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S_FULL,2898,98,crypto_collateralized,"DAI,LUSD",0.6590348328393862,0.7755102040816326,1.0,22.0,14.0,23.0,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S_FULL,5682,72,fiat_backed,"USDC,USDT",0.1706444837672245,0.4444444444444444,1.0,17.0,10.5,20.5,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S_FULL,26,26,hybrid_algorithmic,FRAX,1.0,1.0,1.0,14.5,9.75,19.25,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S_FULL,672,24,synthetic,USDe,0.0248786135969782,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S_FULL@OK,2898,98,crypto_collateralized,"DAI,LUSD",0.6459003460845218,0.7755102040816326,1.0,22.0,14.0,23.0,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S_FULL@OK,5682,72,fiat_backed,"USDC,USDT",0.1521686737729607,0.4027777777777778,1.0,17.0,10.5,20.5,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S_FULL@OK,26,26,hybrid_algorithmic,FRAX,1.0,1.0,1.0,14.5,9.75,19.25,,common,,S2_single_source,M2
+R_n1_1pct_down,24,S_FULL@OK,672,24,synthetic,USDe,0.024951989816409,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S1,22551,13,crypto_collateralized,"DAI,LUSD",0.1874024070706686,0.9230769230769232,0.8888888888888888,15.0,10.0,17.25,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S1,44443,1,fiat_backed,"USDC,USDT",0.1666666666666666,1.0,1.0,3.0,3.0,3.0,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S1,514,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,1,S1,2110,1,synthetic,USDe,0.1666666666666666,1.0,1.0,14.0,14.0,14.0,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S2,22551,13,crypto_collateralized,"DAI,LUSD",0.0307603545571549,0.5384615384615384,0.6666666666666666,14.0,4.0,16.5,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S2,44443,1,fiat_backed,"USDC,USDT",3.192032686414709e-05,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S2,514,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,1,S2,2110,1,synthetic,USDe,0.0006788866259334,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S3,22551,13,crypto_collateralized,"DAI,LUSD",0.0507062757447672,0.5384615384615384,0.6666666666666666,13.0,1.5,16.0,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S3,44443,1,fiat_backed,"USDC,USDT",2.716357907317868e-05,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S3,514,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,1,S3,2110,1,synthetic,USDe,0.0192307692307692,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S4,22551,13,crypto_collateralized,"DAI,LUSD",0.0178886698780656,0.2307692307692307,0.3333333333333333,17.0,15.0,18.0,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S4,44443,1,fiat_backed,"USDC,USDT",0.0037453183520599,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S4,514,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,1,S4,2110,1,synthetic,USDe,0.0192307692307692,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S5,22551,13,crypto_collateralized,"DAI,LUSD",0.0064840998794056,0.1538461538461538,0.1111111111111111,8.0,4.5,11.5,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S5,44443,1,fiat_backed,"USDC,USDT",3.459369702840143e-05,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S5,514,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,1,S5,2110,1,synthetic,USDe,0.000755857898715,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S6,22551,13,crypto_collateralized,"DAI,LUSD",0.0441911166957371,0.6153846153846154,0.5555555555555556,12.0,3.75,15.0,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S6,44443,1,fiat_backed,"USDC,USDT",2.6920074299405065e-05,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S6,514,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,1,S6,2110,1,synthetic,USDe,0.0006013229104028,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S_FULL,22551,13,crypto_collateralized,"DAI,LUSD",0.0885160965194135,1.0,1.0,13.0,1.0,15.0,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S_FULL,44443,1,fiat_backed,"USDC,USDT",0.0454545454545454,1.0,1.0,3.0,3.0,3.0,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S_FULL,514,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,1,S_FULL,2110,1,synthetic,USDe,0.0120481927710843,0.0,0.0,6.0,6.0,6.0,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S_FULL@OK,22551,13,crypto_collateralized,"DAI,LUSD",0.0803495108343975,1.0,1.0,13.0,2.0,15.0,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S_FULL@OK,44443,1,fiat_backed,"USDC,USDT",0.0169491525423728,1.0,1.0,3.0,3.0,3.0,,common,,S2_single_source,M2
+R_n1_1pct_up,1,S_FULL@OK,514,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,1,S_FULL@OK,2110,1,synthetic,USDe,0.005,0.0,0.0,9.0,9.0,9.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S1,22178,48,crypto_collateralized,"DAI,LUSD",0.4242588920071281,0.9375,1.0,5.0,2.5,6.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S1,44393,6,fiat_backed,"USDC,USDT",0.0622437760044127,0.5,1.0,3.0,3.0,3.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S1,51,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,6,S1,1960,6,synthetic,USDe,0.4279274575327206,1.0,1.0,16.0,16.0,16.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S2,22178,48,crypto_collateralized,"DAI,LUSD",0.3552364038717966,0.6875,0.8666666666666667,5.0,3.0,6.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S2,44393,6,fiat_backed,"USDC,USDT",0.0002037349132967,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S2,51,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,6,S2,1960,6,synthetic,USDe,0.0029110108546062,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S3,22178,48,crypto_collateralized,"DAI,LUSD",0.3317818623414146,0.8541666666666666,0.8666666666666667,5.0,3.0,6.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S3,44393,6,fiat_backed,"USDC,USDT",0.0003059084074775,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S3,51,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,6,S3,1960,6,synthetic,USDe,0.0277083706741777,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S4,22178,48,crypto_collateralized,"DAI,LUSD",0.1103873455560237,0.375,0.5333333333333333,5.5,4.0,15.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S4,44393,6,fiat_backed,"USDC,USDT",0.0052997078467457,0.3333333333333333,1.0,2.0,2.0,2.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S4,51,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,6,S4,1960,6,synthetic,USDe,0.096496971419572,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S5,22178,48,crypto_collateralized,"DAI,LUSD",0.0068508693777192,0.0625,0.2,2.0,1.0,5.75,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S5,44393,6,fiat_backed,"USDC,USDT",0.0001977514617794,0.0,0.0,24.0,24.0,24.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S5,51,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,6,S5,1960,6,synthetic,USDe,0.0024373970221954,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S6,22178,48,crypto_collateralized,"DAI,LUSD",0.2762365838577618,0.6458333333333334,0.6,5.5,3.25,8.25,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S6,44393,6,fiat_backed,"USDC,USDT",0.0003676419247744,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S6,51,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,6,S6,1960,6,synthetic,USDe,0.0025191967600372,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S_FULL,22178,48,crypto_collateralized,"DAI,LUSD",0.4972951053208363,0.9375,1.0,5.0,2.5,6.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S_FULL,44393,6,fiat_backed,"USDC,USDT",0.0756284060030267,0.5,1.0,3.0,3.0,3.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S_FULL,51,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,6,S_FULL,1960,6,synthetic,USDe,0.0511964890152558,1.0,1.0,16.0,16.0,16.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S_FULL@OK,22178,48,crypto_collateralized,"DAI,LUSD",0.5052626382396261,0.9375,1.0,5.0,2.5,6.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S_FULL@OK,44393,6,fiat_backed,"USDC,USDT",0.1592874172265506,0.5,1.0,3.0,3.0,3.0,,common,,S2_single_source,M2
+R_n1_1pct_up,6,S_FULL@OK,51,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,6,S_FULL@OK,1960,6,synthetic,USDe,0.049443022420104,1.0,1.0,16.0,16.0,16.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S1,21834,207,crypto_collateralized,"DAI,LUSD",0.7957851307513594,0.9082125603864736,1.0,19.5,15.75,22.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S1,44214,24,fiat_backed,"USDC,USDT",0.0019592456873948,0.0833333333333333,1.0,3.0,3.0,3.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S1,4,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,24,S1,1825,23,synthetic,USDe,0.3890847990864098,0.8260869565217391,1.0,24.0,24.0,24.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S2,21834,207,crypto_collateralized,"DAI,LUSD",0.7196344188683795,0.7536231884057971,0.9615384615384616,19.0,13.0,22.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S2,44214,24,fiat_backed,"USDC,USDT",0.0005491744724044,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S2,4,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,24,S2,1825,23,synthetic,USDe,0.0125308748417551,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S3,21834,207,crypto_collateralized,"DAI,LUSD",0.8011659145140515,0.8840579710144928,0.9615384615384616,20.0,15.0,22.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S3,44214,24,fiat_backed,"USDC,USDT",0.0006184955394201,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S3,4,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,24,S3,1825,23,synthetic,USDe,0.3092114810671874,1.0,1.0,24.0,24.0,24.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S4,21834,207,crypto_collateralized,"DAI,LUSD",0.3761706186846369,0.4589371980676328,0.6923076923076923,19.0,13.5,22.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S4,44214,24,fiat_backed,"USDC,USDT",0.0014379926251237,0.125,1.0,3.0,3.0,3.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S4,4,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,24,S4,1825,23,synthetic,USDe,0.4747104738587406,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S5,21834,207,crypto_collateralized,"DAI,LUSD",0.0276990182960704,0.1062801932367149,0.1538461538461538,17.0,12.25,19.75,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S5,44214,24,fiat_backed,"USDC,USDT",0.0035953174859369,0.0416666666666666,1.0,24.0,24.0,24.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S5,4,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,24,S5,1825,23,synthetic,USDe,0.0085519618504954,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S6,21834,207,crypto_collateralized,"DAI,LUSD",0.5639111030667076,0.5700483091787439,0.5384615384615384,20.0,19.0,21.75,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S6,44214,24,fiat_backed,"USDC,USDT",0.0005877360314435,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S6,4,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,24,S6,1825,23,synthetic,USDe,0.0091768148985129,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S_FULL,21834,207,crypto_collateralized,"DAI,LUSD",0.825974588726985,0.893719806763285,1.0,19.5,13.5,22.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S_FULL,44214,24,fiat_backed,"USDC,USDT",0.0015886939308712,0.125,1.0,3.0,3.0,3.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S_FULL,4,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,24,S_FULL,1825,23,synthetic,USDe,0.0878108736540979,1.0,1.0,24.0,24.0,24.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S_FULL@OK,21834,207,crypto_collateralized,"DAI,LUSD",0.8225624475093235,0.8888888888888888,1.0,19.5,13.5,22.0,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S_FULL@OK,44214,24,fiat_backed,"USDC,USDT",0.000860705227345,0.0,0.0,,,,,common,,S2_single_source,M2
+R_n1_1pct_up,24,S_FULL@OK,4,0,hybrid_algorithmic,FRAX,,,,,,,,common,không có hàng dương,S2_single_source,M2
+R_n1_1pct_up,24,S_FULL@OK,1825,23,synthetic,USDe,0.0998959143078506,1.0,1.0,24.0,24.0,24.0,,common,,S2_single_source,M2

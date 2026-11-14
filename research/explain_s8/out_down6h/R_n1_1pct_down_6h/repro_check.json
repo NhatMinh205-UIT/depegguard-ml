@@ -1,0 +1,13 @@
+{
+  "label": "R_n1_1pct_down_6h",
+  "synthetic": false,
+  "M2": {
+    "status": "REPRODUCED",
+    "n_new": 9505,
+    "n_old": 9505,
+    "n_matched": 9505,
+    "max_abs_score_diff": 0.0,
+    "pr_auc_new": 0.3863978717319591,
+    "pr_auc_old": 0.3863978717319591
+  }
+}

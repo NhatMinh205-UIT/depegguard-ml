@@ -1,0 +1,5 @@
+rule,lead_h,lead_ref_best_model_h,cond_i,fa_hours,fa_ref_M0_dir_fpr1,cond_ii
+P995,2.0,47.0,False,9,21,True
+P990,,47.0,False,2,21,True
+S60,21.0,47.0,False,17,21,True
+S70,,47.0,False,8,21,True

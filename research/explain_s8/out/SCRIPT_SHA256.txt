@@ -1,0 +1,2 @@
+50995bc7cb93715a343d4842d57197774c578d360b1c858ab02200a2471a1267
+EXPLAIN_S8 — SPEC §5C/§11, chạy sau S0–S7; chỉ để giải thích, không dùng chọn lại mô hình (SPEC §15)

@@ -1,0 +1,40 @@
+{
+  "label": "EXPLAIN_S8 — SPEC §5C/§11, chạy sau S0–S7; chỉ để giải thích, không dùng chọn lại mô hình (SPEC §15)",
+  "cell": "R_n1_1pct_down_24h",
+  "rep_fold": "loeo_c24",
+  "rep_rule": "max cụm dương test; hòa: nhiều hàng dương test; hòa: fold trước",
+  "n_folds": 8,
+  "n_rows_test_total": 9446,
+  "n_pos_test_total": 244,
+  "n_perm": 10,
+  "block_h": 24,
+  "top_k": 20,
+  "shap_method": "LightGBM pred_contrib (TreeSHAP chính xác, log-odds, trước Platt)",
+  "permutation_metric": "mức giảm PR-AUC trên điểm thô (chưa Platt); pooled qua fold và theo fold",
+  "xy_sha256": "6fb1e45fe4d17f7be55d6d9ce78cc90fe30a91b5f8dc6c63e68839b8c6f2a396",
+  "allowlist_sha256": "a54602d739c1c163c41d482f4166edb58e4eeddb88f922bd2e482736b4e321f2",
+  "seed": 20261103,
+  "seconds": 10320.0,
+  "repro": {
+    "label": "R_n1_1pct_down_24h",
+    "synthetic": false,
+    "M2": {
+      "status": "REPRODUCED",
+      "n_new": 9446,
+      "n_old": 9446,
+      "n_matched": 9446,
+      "max_abs_score_diff": 0.0,
+      "pr_auc_new": 0.4234943775931532,
+      "pr_auc_old": 0.4234943775931532
+    },
+    "M1": {
+      "status": "REPRODUCED",
+      "n_new": 9446,
+      "n_old": 9446,
+      "n_matched": 9446,
+      "max_abs_score_diff": 0.0,
+      "pr_auc_new": 0.19000630837386476,
+      "pr_auc_old": 0.19000630837386476
+    }
+  }
+}

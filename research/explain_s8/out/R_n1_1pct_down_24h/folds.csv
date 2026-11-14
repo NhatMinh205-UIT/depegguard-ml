@@ -1,0 +1,9 @@
+k,fold_id,n_test,n_pos_test,n_pos_clusters,status,representative
+0,loeo_c22,1148,26,1,OK,False
+1,loeo_c23,1206,9,1,INSUFFICIENT_POS,False
+2,loeo_c24,1417,88,1,OK,True
+3,loeo_c25,1010,24,1,OK,False
+4,loeo_c26,979,67,1,OK,False
+5,loeo_c27,1016,5,1,INSUFFICIENT_POS,False
+6,loeo_c28,1349,1,1,INSUFFICIENT_POS,False
+7,loeo_c29,1321,24,1,OK,False

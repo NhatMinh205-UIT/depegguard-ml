@@ -1,0 +1,18 @@
+{
+  "label": "THRESHOLD_SENSITIVITY — SPEC §2 ô độ nhạy ngưỡng; không dùng chọn lại mô hình/ngưỡng (SPEC §15)",
+  "mode": "synthetic",
+  "code_hash_start": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+  "code_hash_end": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+  "run1_code_hash": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+  "hash_unchanged": true,
+  "bases": [
+    "R_n1_0.5pct_down",
+    "R_n1_3pct_up"
+  ],
+  "horizons": [
+    6
+  ],
+  "n_boot": 20,
+  "seed": 20261103,
+  "finished_utc": "2026-11-10T07:40:30.740044+00:00"
+}

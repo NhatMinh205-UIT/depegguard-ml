@@ -1,0 +1,11 @@
+{
+  "label": "SPLIT_ABLATION — post-hoc, không phải kết quả chính; không dùng chọn lại mô hình (SPEC §15)",
+  "synthetic": false,
+  "script_sha256": "fdb7057035fec75d9c82c76592d7af1bf0949320052673033248c2183dde83e9",
+  "n_boot": 1000,
+  "code_tree_sha256_before": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+  "code_tree_sha256_after": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+  "code_tree_sha256_run1": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+  "code_tree_unchanged": true,
+  "created_utc": "2026-11-09T10:56:34.841377+00:00"
+}

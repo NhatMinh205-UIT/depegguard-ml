@@ -1,0 +1,10 @@
+{
+  "n_cells": 12,
+  "n_powered": 4,
+  "verdict_counts": {
+    "NO_EVIDENCE": 3,
+    "INSUFFICIENT_POWER": 1
+  },
+  "n_negative": 0,
+  "status": "BỀN: ở mọi ô đủ lực, M2 không hơn luật M0_dir có ý nghĩa (kết luận chính không đổi khi dịch ngưỡng)"
+}

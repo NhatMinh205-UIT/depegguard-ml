@@ -1,0 +1,11 @@
+{
+  "by_group": {
+    "A": "KHÔNG_CÓ_BẰNG_CHỨNG",
+    "B": "KHÔNG_CÓ_BẰNG_CHỨNG",
+    "C": "KHÔNG_CÓ_BẰNG_CHỨNG",
+    "D": "KHÔNG_CÓ_BẰNG_CHỨNG",
+    "E_macro": "KHÔNG_CÓ_BẰNG_CHỨNG",
+    "E_news": "KHÔNG_CÓ_BẰNG_CHỨNG"
+  },
+  "rule": "PLAN_LOGO_5COIN.md §4"
+}

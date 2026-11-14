@@ -1,0 +1,3 @@
+model,from_scheme,to_scheme,pr_auc_from,pr_auc_loeo,delta_pr_auc,stage
+M2,walkforward,loeo,0.6640507637178287,0.7918903890836384,-0.12783962536580973,S7_generalization
+M2,loso,loeo,0.276484893261066,0.7918903890836384,-0.5154054958225724,S7_generalization

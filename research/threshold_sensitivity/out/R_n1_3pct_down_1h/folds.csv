@@ -1,0 +1,5 @@
+fold_id,status,n_train,n_val,n_test,n_pos_train,n_pos_val,n_pos_test,n_ev_test,n_ev_val,val_has_pos,scheme,scope,stage
+loeo_c10,INSUFFICIENT_POS,130042,34002,1094,6,0,1,1,0,False,loeo,from2021,S0_rule
+loeo_c11,INSUFFICIENT_POS,128209,35147,1479,4,1,2,1,1,True,loeo,from2021,S0_rule
+loeo_c12,INSUFFICIENT_POS,128780,34884,1055,2,2,3,1,1,True,loeo,from2021,S0_rule
+loeo_c13,INSUFFICIENT_POS,127903,36085,1345,6,0,1,1,0,False,loeo,from2021,S0_rule

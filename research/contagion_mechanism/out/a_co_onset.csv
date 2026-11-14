@@ -1,0 +1,9 @@
+label,cls,real,null_mean,null_p95,frac_null_ge_real,n_onsets
+1pct_down,cạnh,6,0.1065,1.0,0.0,16
+1pct_down,không_cạnh,5,0.088,1.0,0.0,16
+1pct_up,cạnh,1,0.4355,2.0,0.337,98
+1pct_up,không_cạnh,0,0.1595,1.0,1.0,98
+0.5pct_down,cạnh,7,0.528,2.0,0.0,51
+0.5pct_down,không_cạnh,2,1.398,4.0,0.408,51
+0.5pct_up,cạnh,2,1.2565,4.0,0.3265,144
+0.5pct_up,không_cạnh,8,3.656,9.0,0.091,144

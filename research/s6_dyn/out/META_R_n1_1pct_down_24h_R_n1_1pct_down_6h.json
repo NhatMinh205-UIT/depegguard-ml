@@ -1,0 +1,23 @@
+{
+ "label": "S6_DYN — post-hoc, THĂM DÒ; run1 giữ nguyên là kết quả chính",
+ "finished_utc": "2026-11-13T04:13:22+00:00",
+ "base_seed": 20261103,
+ "code_hash": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+ "hash_unchanged": true,
+ "cells": [
+  "R_n1_1pct_down_24h",
+  "R_n1_1pct_down_6h"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "models": [
+  "M5a_dyn",
+  "M5b_dyn"
+ ]
+}

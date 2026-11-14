@@ -1,0 +1,25 @@
+set,n_rows,n_pos_rows,coin,note,pr_auc,recall_rows_fpr1,event_recall_fpr1,lead_time_median_fpr1,lead_time_p25_fpr1,lead_time_p75_fpr1,fa_rows_per_month_coin_fpr1,cohort,stage
+M0,9610,0,DAI,không có hàng dương,,,,,,,,all,S1_baselines
+M0,251,0,FRAX,không có hàng dương,,,,,,,,all,S1_baselines
+M0,642,21,LUSD,,0.14178682041426208,0.9523809523809523,1.0,10.0,1.0,17.0,,all,S1_baselines
+M0,9600,0,USDC,không có hàng dương,,,,,,,,all,S1_baselines
+M0,9610,0,USDT,không có hàng dương,,,,,,,,all,S1_baselines
+M0,674,0,UST,không có hàng dương,,,,,,,,all,S1_baselines
+M1,9610,0,DAI,không có hàng dương,,,,,,,,all,S1_baselines
+M1,251,0,FRAX,không có hàng dương,,,,,,,,all,S1_baselines
+M1,642,21,LUSD,,0.05908854939686002,1.0,1.0,10.0,1.0,17.0,,all,S1_baselines
+M1,9600,0,USDC,không có hàng dương,,,,,,,,all,S1_baselines
+M1,9610,0,USDT,không có hàng dương,,,,,,,,all,S1_baselines
+M1,674,0,UST,không có hàng dương,,,,,,,,all,S1_baselines
+M2,9610,0,DAI,không có hàng dương,,,,,,,,all,S1_baselines
+M2,251,0,FRAX,không có hàng dương,,,,,,,,all,S1_baselines
+M2,642,21,LUSD,,0.05604812781030358,1.0,1.0,10.0,1.0,17.0,,all,S1_baselines
+M2,9600,0,USDC,không có hàng dương,,,,,,,,all,S1_baselines
+M2,9610,0,USDT,không có hàng dương,,,,,,,,all,S1_baselines
+M2,674,0,UST,không có hàng dương,,,,,,,,all,S1_baselines
+M2p,9610,0,DAI,không có hàng dương,,,,,,,,all,S1_baselines
+M2p,251,0,FRAX,không có hàng dương,,,,,,,,all,S1_baselines
+M2p,642,21,LUSD,,0.07076283511273067,1.0,1.0,10.0,1.0,17.0,,all,S1_baselines
+M2p,9600,0,USDC,không có hàng dương,,,,,,,,all,S1_baselines
+M2p,9610,0,USDT,không có hàng dương,,,,,,,,all,S1_baselines
+M2p,674,0,UST,không có hàng dương,,,,,,,,all,S1_baselines

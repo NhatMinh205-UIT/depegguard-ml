@@ -1,0 +1,10 @@
+{
+  "label": "THRESHOLD_SENSITIVITY \u2014 SPEC \u00a72 \u00f4 \u0111\u1ed9 nh\u1ea1y ng\u01b0\u1ee1ng; kh\u00f4ng d\u00f9ng ch\u1ecdn l\u1ea1i m\u00f4 h\u00ecnh/ng\u01b0\u1ee1ng (SPEC \u00a715)",
+  "mode": "real",
+  "seconds": 1538.4,
+  "n_rows": 189748,
+  "n_pos": 695,
+  "n_boot": 1000,
+  "lean": false,
+  "finished_utc": "2026-11-10T16:06:26.381079+00:00"
+}

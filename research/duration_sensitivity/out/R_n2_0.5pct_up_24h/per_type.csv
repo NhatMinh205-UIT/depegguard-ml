@@ -1,0 +1,21 @@
+set,n_rows,n_pos_rows,type,coins,pr_auc,recall_rows_fpr1,event_recall_fpr1,lead_time_median_fpr1,lead_time_p25_fpr1,lead_time_p75_fpr1,fa_rows_per_month_coin_fpr1,note,cohort,stage
+M0,27775,700,crypto_collateralized,"DAI,LUSD",0.6732561311941148,0.9085714285714286,1.0,19.0,15.0,22.0,,,all,S1_baselines
+M0,2013,96,failed_algorithmic,UST,0.12361212419880149,1.0,1.0,24.0,24.0,24.0,,,all,S1_baselines
+M0,58146,48,fiat_backed,"USDC,USDT",0.0014089665844391266,0.0625,1.0,2.0,2.0,2.0,,,all,S1_baselines
+M0,8,0,hybrid_algorithmic,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M0,4343,22,synthetic,USDe,0.38425198675810474,0.45454545454545453,1.0,10.0,10.0,10.0,,,all,S1_baselines
+M1,27775,700,crypto_collateralized,"DAI,LUSD",0.8878679155659974,0.9342857142857143,0.9912280701754386,20.0,15.0,23.0,,,all,S1_baselines
+M1,2013,96,failed_algorithmic,UST,0.047341183546143105,0.09375,1.0,4.0,3.0,5.0,,,all,S1_baselines
+M1,58146,48,fiat_backed,"USDC,USDT",0.0006206173683443789,0.0,0.0,,,,,,all,S1_baselines
+M1,8,0,hybrid_algorithmic,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M1,4343,22,synthetic,USDe,0.05626470157073099,0.0,0.0,,,,,,all,S1_baselines
+M2,27775,700,crypto_collateralized,"DAI,LUSD",0.920087738278739,0.95,1.0,20.0,15.25,23.0,,,all,S1_baselines
+M2,2013,96,failed_algorithmic,UST,0.051771691157253046,0.4479166666666667,1.0,24.0,24.0,24.0,,,all,S1_baselines
+M2,58146,48,fiat_backed,"USDC,USDT",0.0014303935298790684,0.020833333333333332,1.0,1.0,1.0,1.0,,,all,S1_baselines
+M2,8,0,hybrid_algorithmic,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M2,4343,22,synthetic,USDe,0.7508927889470909,0.7727272727272727,1.0,23.0,23.0,23.0,,,all,S1_baselines
+M2p,27775,700,crypto_collateralized,"DAI,LUSD",0.9260772822158913,0.9342857142857143,1.0,20.0,15.0,23.0,,,all,S1_baselines
+M2p,2013,96,failed_algorithmic,UST,0.07121964787336758,0.5729166666666666,1.0,24.0,24.0,24.0,,,all,S1_baselines
+M2p,58146,48,fiat_backed,"USDC,USDT",0.0024974177977895176,0.041666666666666664,1.0,2.0,2.0,2.0,,,all,S1_baselines
+M2p,8,0,hybrid_algorithmic,FRAX,,,,,,,,không có hàng dương,all,S1_baselines
+M2p,4343,22,synthetic,USDe,0.5169202160911761,0.45454545454545453,1.0,10.0,10.0,10.0,,,all,S1_baselines

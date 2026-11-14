@@ -1,0 +1,11 @@
+{
+  "label": "LOGO_5COIN \u2014 post-hoc, ki\u1ec3m l\u1ea1i k\u1ebft lu\u1eadn nh\u00f3m ngu\u1ed3n c\u1ee7a S3 tr\u00ean ph\u1ea1m vi 5coin; kh\u00f4ng d\u00f9ng ch\u1ecdn l\u1ea1i m\u00f4 h\u00ecnh (SPEC \u00a715)",
+  "mode": "real",
+  "code_hash_start": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+  "code_hash_end": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+  "run1_code_hash": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+  "hash_unchanged": true,
+  "n_boot": 1000,
+  "seed": 20261103,
+  "finished_utc": "2026-11-10T20:04:26.984637+00:00"
+}

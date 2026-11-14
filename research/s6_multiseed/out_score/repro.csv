@@ -1,0 +1,11 @@
+cell,check,max_abs_diff,ok
+R_n1_1pct_down_24h,M5a seed+0 vs run1,0.0,True
+R_n1_1pct_down_24h,M5b seed+0 vs run1,0.0,True
+R_n1_1pct_down_24h,M5x seed+0 vs run1,0.0,True
+R_n1_1pct_down_24h,M5a seed+1 vs s6_ust_edges M5a_orig_seed1,0.0,True
+R_n1_1pct_down_24h,M5a seed+2 vs s6_ust_edges M5a_orig_seed2,0.0,True
+R_n1_1pct_down_6h,M5a seed+0 vs run1,0.0,True
+R_n1_1pct_down_6h,M5b seed+0 vs run1,0.0,True
+R_n1_1pct_down_6h,M5x seed+0 vs run1,0.0,True
+R_n1_1pct_down_6h,M5a seed+1 vs s6_ust_edges M5a_orig_seed1,0.0,True
+R_n1_1pct_down_6h,M5a seed+2 vs s6_ust_edges M5a_orig_seed2,0.0,True
