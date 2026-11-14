@@ -1,0 +1,15 @@
+{
+ "label": "HẬU KIỂM MỞ RỘNG SAU ĐÓNG BĂNG (Post-freeze Exploratory / Sensitivity Check) — run1 giữ nguyên là kết quả chính; không dùng để chọn lại mô hình (SPEC §15)",
+ "cell": "R_n1_1pct_down_6h",
+ "seconds": 40.0,
+ "repro": {
+  "status": "REPRODUCED",
+  "pr_auc_new": 0.3863978717319591,
+  "pr_auc_run1": 0.3863978717319591,
+  "max_abs_score_diff": 4.792128027730769e-09,
+  "n_new": 9505,
+  "n_old": 9505
+ },
+ "n_rows_explained": 18,
+ "identity_violations": 0
+}

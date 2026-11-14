@@ -1,0 +1,17 @@
+{
+ "label": "HẬU KIỂM MỞ RỘNG SAU ĐÓNG BĂNG (Post-freeze Exploratory / Sensitivity Check) — run1 giữ nguyên là kết quả chính; không dùng để chọn lại mô hình (SPEC §15)",
+ "script": "wf_false_alarms",
+ "finished_utc": "2026-11-14T10:19:32+00:00",
+ "freeze_tag": "freeze-ai-ml-2026-11-24",
+ "run1_code_tree_sha256": "faa404cf234a0ab10f09bf5cd4697cbebc60becee621a164348d44f000d5f7d1",
+ "code_hash_unchanged": true,
+ "config_sha256": "4176a98bf65c5891670fa047c10b266506a03c0a3e60cf0c02432c0edf89a85a",
+ "argv": [
+  "--cells",
+  "R_n1_1pct_up_1h"
+ ],
+ "n_boot": 1000,
+ "cells": [
+  "R_n1_1pct_up_1h"
+ ]
+}

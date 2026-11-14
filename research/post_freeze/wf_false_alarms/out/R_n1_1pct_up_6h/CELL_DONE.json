@@ -1,0 +1,30 @@
+{
+ "label": "HẬU KIỂM MỞ RỘNG SAU ĐÓNG BĂNG (Post-freeze Exploratory / Sensitivity Check) — run1 giữ nguyên là kết quả chính; không dùng để chọn lại mô hình (SPEC §15)",
+ "cell": "R_n1_1pct_up_6h",
+ "seconds": 136.2,
+ "n_boot": 1000,
+ "repro": {
+  "M0": {
+   "pr_auc_new": 0.01815378398245863,
+   "pr_auc_run1": 0.0181537839824586,
+   "abs_diff": 3.122502256758253e-17,
+   "reproduced": true,
+   "fa_rows_per_month_all_module": 19.51240013068401,
+   "fa_rows_per_month_all_recomputed": 19.51240013068401
+  },
+  "M0_dir_up": {
+   "pr_auc_new": 0.13776688710090543,
+   "note": "không có số run1 để đối chiếu (chỉ M0, M2 có trong S7)",
+   "fa_rows_per_month_all_module": 21.399997029908818,
+   "fa_rows_per_month_all_recomputed": 21.399997029908818
+  },
+  "M2": {
+   "pr_auc_new": 0.2284304180606028,
+   "pr_auc_run1": 0.2284304180606028,
+   "abs_diff": 0.0,
+   "reproduced": true,
+   "fa_rows_per_month_all_module": 11.708886512815942,
+   "fa_rows_per_month_all_recomputed": 11.708886512815942
+  }
+ }
+}

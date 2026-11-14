@@ -1,0 +1,8 @@
+{
+  "status": "REPRODUCED",
+  "pr_auc_new": 0.3863978717319591,
+  "pr_auc_run1": 0.3863978717319591,
+  "max_abs_score_diff": 4.792128027730769e-09,
+  "n_new": 9505,
+  "n_old": 9505
+}
